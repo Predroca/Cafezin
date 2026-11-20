@@ -1,9 +1,15 @@
-
 document.addEventListener("DOMContentLoaded", () => {
     const botoes = document.querySelectorAll(".filtrosProdutos button");
 
+    // No HTML o botão "Indisponíveis" usa data-filtro="9"
+    const FILTRO_INDISPONIVEIS = "9";
+
     const categoriasSelecionadas = new Set();
     let mostrarIndisponiveis = false;
+
+    function ehIndisponiveis(filtro) {
+        return filtro === FILTRO_INDISPONIVEIS || filtro === "indisponiveis";
+    }
 
     function atualizarProdutos() {
         // Busca os cards novamente, incluindo os criados dinamicamente
@@ -19,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const ativo = filtro === "todos"
                 ? todosAtivo
-                : filtro === "indisponiveis"
+                : ehIndisponiveis(filtro)
                     ? mostrarIndisponiveis
                     : categoriasSelecionadas.has(filtro);
 
@@ -41,6 +47,12 @@ document.addEventListener("DOMContentLoaded", () => {
             produto.hidden = !(
                 correspondeCategoria && correspondeDisponibilidade
             );
+
+            // Na aba "Todos": produto indisponível fica sem botão de editar (o cinza vem do CSS)
+            const emTodos = todosAtivo && indisponivel;
+
+            const acoes = produto.querySelector(".produtoAcoes");
+            if (acoes) acoes.hidden = emTodos;
         });
     }
 
@@ -52,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 categoriasSelecionadas.clear();
                 mostrarIndisponiveis = false;
 
-            } else if (filtro === "indisponiveis") {
+            } else if (ehIndisponiveis(filtro)) {
                 mostrarIndisponiveis = !mostrarIndisponiveis;
 
             } else if (categoriasSelecionadas.has(filtro)) {

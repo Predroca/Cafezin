@@ -8,8 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Textos do Step 2 para cada tipo de usuário
     const TEXTOS_ETAPA2 = {
         comprador: { rotulo: 'comprador', subtitulo: 'Agora só precisamos de mais alguns dados' },
-        loja: { rotulo: 'loja', subtitulo: 'Conte para a gente onde sua loja fica' },
-        entregador: { rotulo: 'entregador', subtitulo: 'Precisamos de alguns dados para as suas entregas' }
+        loja: { rotulo: 'loja', subtitulo: 'Conte para a gente onde sua loja fica' }
     };
 
     /* ---------------- Elementos ---------------- */
@@ -25,12 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const confirmPsswd = document.getElementById('confirmPsswd');
     const telefone = document.getElementById('telefone');
 
-    // Step 2: comprador / entregador
+    // Step 2: comprador
     const cpfUser = document.getElementById('cpfUser');
     const dataNascUser = document.getElementById('dataNascUser');
     const opcoesSexo = document.getElementById('opcoesSexo');
-    const cnhEntregador = document.getElementById('cnhEntregador');
-    const pagamentoEntregador = document.getElementById('pagamentoEntregador');
 
     // Step 2: loja
     const ruaLoja = document.getElementById('ruaLoja');
@@ -55,8 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     let transitando = false;
     let timerErro = null;
-    let enviandoCadastro = false;
-    const botaoEnviar = document.getElementById('submit');
 
     // guarda o texto original de cada alerta para restaurar depois
     [preencherCampos, diferentPsswd].forEach((alerta) => {
@@ -68,7 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Comprador é a opção inicial até outro tipo ser escolhido.
     function tipoSelecionado() {
-        return form.querySelector('input[name="tipoUsuario"]:checked')?.value || 'comprador';
+        const tipo = form.querySelector('input[name="tipoUsuario"]:checked')?.value;
+        return tipo in TEXTOS_ETAPA2 ? tipo : 'comprador';
     }
 
     // Monta o Step 2 para o tipo escolhido:
@@ -169,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function validarEtapa1() {
         const tel = telefone.value.trim();
         return checar([
-            [seletorTipo, tipoSelecionado() !== '', 'Escolha se você é comprador, loja ou entregador.'],
+            [seletorTipo, tipoSelecionado() !== '', 'Escolha se você é comprador ou loja.'],
             [nomeUser, nomeUser.value.trim().length >= 3, 'O nome de usuário precisa ter ao menos 3 caracteres.'],
             [email, regexEmail.test(email.value.trim()), 'Digite um e-mail válido.'],
             [password, password.value.length >= SENHA_MIN, `A senha precisa ter ao menos ${SENHA_MIN} caracteres.`],
@@ -183,12 +179,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const tipo = tipoSelecionado();
         const regras = [];
 
-        if (tipo === 'comprador' || tipo === 'entregador') {
+        if (tipo === 'comprador') {
             regras.push([cpfUser, cpfValido(cpfUser.value), 'CPF inválido. Confira os 11 números.']);
             regras.push([dataNascUser, dataValida(dataNascUser.value), 'Informe uma data de nascimento válida.']);
-        }
-
-        if (tipo === 'comprador') {
             regras.push([opcoesSexo, ['M', 'F', 'null'].includes(opcoesSexo.value), 'Selecione uma opção de sexo.']);
         }
 
@@ -204,11 +197,6 @@ document.addEventListener('DOMContentLoaded', () => {
             regras.push([fechaLoja, fechaLoja.value !== '', 'Informe o horário de fechamento.']);
         }
 
-        if (tipo === 'entregador') {
-            regras.push([cnhEntregador, /^\d{11}$/.test(cnhEntregador.value), 'CNH inválida. Use os 11 números.']);
-            regras.push([pagamentoEntregador, pagamentoEntregador.value !== '', 'Selecione o tipo de pagamento.']);
-        }
-
         return checar(regras);
     }
 
@@ -222,7 +210,6 @@ document.addEventListener('DOMContentLoaded', () => {
     somenteNumeros(telefone, 11);
     somenteNumeros(cnpjLoja, 14);
     somenteNumeros(cepLoja, 8);
-    somenteNumeros(cnhEntregador, 11);
 
     // tira o destaque vermelho assim que a pessoa volta a editar o campo
     [password, telefone].forEach((campo) => {
@@ -251,75 +238,87 @@ document.addEventListener('DOMContentLoaded', () => {
     nextStep.addEventListener('click', avancar);
 
 
-    /* ---------------- Envio para a API ---------------- */
+    /* ---------------- Envio para o backend ---------------- */
+    const botaoSubmit = document.getElementById('submit');
 
-    // Monta o objeto só com os campos do tipo escolhido (Usuario + subclasse)
-    function montarDados() {
-        const tipo = tipoSelecionado();
-
-        // Monta os dados exigidos pela API; a senha é enviada no corpo da requisição.
-        const dados = {
-            tipo: tipo,
+    // Monta o JSON exatamente no formato que cada rota do Flask espera
+    function montarPayload(tipo) {
+        const base = {
             nome: nomeUser.value.trim(),
             email: email.value.trim(),
-            telefone: telefone.value.trim() || null,
-            senha: password.value
+            senha: password.value,
+            telefone: telefone.value.trim() || null
         };
 
-        if (tipo === 'comprador' || tipo === 'entregador') {
-            dados.cpf = cpfUser.value;
-            dados.dataNascimento = dataNascUser.value;
-        }
         if (tipo === 'comprador') {
-            dados.sexo = opcoesSexo.value === 'null' ? null : opcoesSexo.value;
+            return {
+                ...base,
+                cpf: cpfUser.value,
+                data_nasc: dataNascUser.value,
+                sexo: opcoesSexo.value === 'null' ? null : opcoesSexo.value
+            };
         }
-        if (tipo === 'loja') {
-            dados.rua = ruaLoja.value.trim();
-            dados.numero = numeroLoja.value.trim();
-            dados.bairro = bairroLoja.value.trim();
-            dados.cidade = cidadeLoja.value.trim();
-            dados.estado = estadoLoja.value;
-            dados.cep = cepLoja.value;
-            dados.cnpj = cnpjLoja.value;
-            dados.horarioAbertura = abreLoja.value;
-            dados.horarioFechamento = fechaLoja.value;
-        }
-        if (tipo === 'entregador') {
-            dados.cnh = cnhEntregador.value;
-            dados.tipoPagamento = pagamentoEntregador.value;
-        }
-        return dados;
+
+        // loja
+        return {
+            ...base,
+            cnpj: cnpjLoja.value,
+            horario_abertura: abreLoja.value,
+            horario_fecha: fechaLoja.value,
+            endereco: {
+                nome_logradouro: ruaLoja.value.trim(),
+                numero: numeroLoja.value.trim(),
+                bairro: bairroLoja.value.trim(),
+                cidade: cidadeLoja.value.trim(),
+                estado: estadoLoja.value,
+                cep: cepLoja.value
+            }
+        };
+    }
+
+    function travarEnvio(enviando) {
+        botaoSubmit.disabled = enviando;
+        botaoSubmit.value = enviando ? 'Cadastrando...' : 'Cadastrar';
     }
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
 
-        // Enter na etapa 1 apenas avança (com a mesma validação do botão).
+        // Enter na etapa 1 apenas avança (com a mesma validação do botão)
         if (getComputedStyle(segundaSessao).display === 'none') {
             avancar();
             return;
         }
 
-        if (enviandoCadastro || !validarEtapa2()) return;
+        if (!validarEtapa2()) return;
 
-        enviandoCadastro = true;
-        const valorOriginal = botaoEnviar.value;
-        botaoEnviar.disabled = true;
-        botaoEnviar.value = 'Cadastrando...';
+        const tipo = tipoSelecionado();
+        travarEnvio(true);
 
         try {
-            await cadastrarUsuario(montarDados());
-            window.location.href = 'login.html';
-        } catch (erro) {
-            if (erro.status === 409) {
-                usuarioExistente.classList.add('aberto');
-            } else {
-                mostrarErro(preencherCampos, erro.message || 'Não foi possível concluir o cadastro. Tente novamente.');
+            const resposta = await registrarCadastro(tipo, montarPayload(tipo));
+            const resultado = await resposta.json().catch(() => ({}));
+
+            if (resposta.ok) {          // 201
+                alert('Cadastro realizado com sucesso! Faça login para continuar.');
+                window.location.href = 'login.html';
+                return;
             }
+
+            if (resposta.status === 409) {   // e-mail já cadastrado
+                usuarioExistente.classList.add('aberto');
+                return;
+            }
+
+            mostrarErro(
+                preencherCampos,
+                resultado.error || resultado.erro || 'Não foi possível concluir o cadastro. Tente novamente.'
+            );
+        } catch (erro) {
+            console.error('Erro ao cadastrar:', erro);
+            mostrarErro(preencherCampos, 'Não foi possível conectar ao servidor. Tente novamente.');
         } finally {
-            enviandoCadastro = false;
-            botaoEnviar.disabled = false;
-            botaoEnviar.value = valorOriginal;
+            travarEnvio(false);
         }
     });
 });

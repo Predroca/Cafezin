@@ -1,294 +1,284 @@
-document.addEventListener("DOMContentLoaded", () => {
-      const CHAVE_LOCAL_STORAGE = "cafezin_gestor_pedidos_status";
-      const quadro = document.querySelector(".colunasPedidos");
-      const botaoSalvar = document.getElementById("salvarAlteracoesPedidos");
-      const mensagemSalvamento = document.getElementById("mensagemSalvamentoPedidos");
-      const historicoAlteracoes = new Map();
+(() => {
+  "use strict";
 
-      function atualizarContadores() {
-        document.querySelectorAll(".colunaPedidos").forEach((coluna) => {
-          const lista = coluna.querySelector(".listaPedidosColuna");
-          const contador = coluna.querySelector(".contadorColunaPedidos");
-          contador.textContent = lista.querySelectorAll(".pedido").length;
-        });
+  /* ================= Configuração ================= */
+
+  // Endereço do backend Flask. Ajuste se o seu for diferente.
+  const API_URL = "http://127.0.0.1:5000";
+
+  // Quantos pedidos aparecem em cada coluna. Acima disso, o 4º aparece
+  // esmaecido e uma seta leva ao histórico com todos os pedidos.
+  const LIMITE_POR_COLUNA = 3;
+
+  // Página com todos os pedidos (pendentes, em preparo, prontos...).
+  const PAGINA_HISTORICO = "historicoPedidos.html";
+
+  // De quanto em quanto tempo a lista é recarregada do backend (ms).
+  const INTERVALO_ATUALIZACAO = 30000;
+
+  // Status do backend -> coluna da tela.
+  // No backend, "pronto" leva o pedido para "Em andamento".
+  const COLUNA_POR_STATUS = {
+    "Pendente": "Pendente",
+    "Em preparo": "Em preparo",
+    "Em andamento": "Pronto",
+  };
+
+  // Como cada coluna desenha seus cards e qual ação do backend o botão dispara.
+  const CONFIG_COLUNAS = {
+    "Pendente": { classe: "novo", botao: "iniciar-preparo", texto: "Iniciar preparo", botaoCancelar: true },
+    "Em preparo": { classe: "preparo", botao: "marcar-pronto", texto: "Marcar como pronto" },
+    "Pronto": { classe: "pronto", botao: "finalizar", texto: "Finalizar pedido" },
+  };
+
+  // data-acao do botão -> "acao" esperada por PATCH /loja/pedidos/<id>/status
+  const ACAO_BACKEND = {
+    "iniciar-preparo": "aceitar",
+    "marcar-pronto": "pronto",
+    "finalizar": "entregue",
+    "cancelar": "recusar",
+  };
+
+  /* ================= Estado ================= */
+
+  const estado = {
+    pedidos: [],            // pedidos vindos do backend
+    prontoEm: new Map(),    // cod_pedido -> momento em que foi marcado como pronto aqui
+    ocupados: new Set(),    // pedidos com requisição em andamento
+  };
+
+  const elMensagem = document.getElementById("mensagemSalvamentoPedidos");
+  const elNotificacao = document.getElementById("contadorNotificacao");
+  const elColunas = document.querySelector(".colunasPedidos");
+  let timerMensagem = null;
+
+  /* ================= API ================= */
+
+  async function requisicao(caminho, opcoes = {}) {
+    const token = localStorage.getItem("token");
+    const headers = { Authorization: `Bearer ${token}` };
+    if (opcoes.body) headers["Content-Type"] = "application/json";
+
+    const resposta = await fetch(API_URL + caminho, { ...opcoes, headers });
+
+    let dados = {};
+    try {
+      dados = await resposta.json();
+    } catch (_) { /* resposta sem corpo JSON */ }
+
+    if (!resposta.ok) {
+      throw new Error(dados.error || dados.msg || `Erro ${resposta.status}`);
+    }
+    return dados;
+  }
+
+  /* ================= Utilidades ================= */
+
+  function mostrarMensagem(texto, sucesso = false) {
+    if (!elMensagem) return;
+    clearTimeout(timerMensagem);
+    elMensagem.textContent = texto;
+    elMensagem.classList.toggle("salvamentoSucesso", sucesso);
+    if (texto) {
+      timerMensagem = setTimeout(() => { elMensagem.textContent = ""; }, 4000);
+    }
+  }
+
+  function formatarMoeda(valor) {
+    return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  }
+
+  function textoTempo(dataIso) {
+    const minutos = Math.max(0, Math.floor((Date.now() - new Date(dataIso).getTime()) / 60000));
+    if (minutos < 1) return "Agora mesmo";
+    if (minutos < 60) return `Há ${minutos} min`;
+    const horas = Math.floor(minutos / 60);
+    if (horas < 24) return `Há ${horas} h`;
+    return `Há ${Math.floor(horas / 24)} d`;
+  }
+
+  function resumoItens(itens) {
+    return itens.map((i) => `${i.quantidade}x ${i.produto}`).join(", ");
+  }
+
+  function textoEndereco(e) {
+    if (!e) return "";
+    return [e.nome_logradouro, e.numero].filter(Boolean).join(", ");
+  }
+
+  function colunaDoPedido(pedido) {
+    return COLUNA_POR_STATUS[pedido.status];
+  }
+
+  function criar(tag, classe, texto) {
+    const el = document.createElement(tag);
+    if (classe) el.className = classe;
+    if (texto !== undefined) el.textContent = texto;
+    return el;
+  }
+
+  /* ================= Renderização ================= */
+
+  function criarCard(pedido, coluna) {
+    const cfg = CONFIG_COLUNAS[coluna];
+
+    const card = criar("article", `pedido ${cfg.classe}`);
+    card.dataset.pedidoId = pedido.cod_pedido;
+    card.dataset.status = coluna;
+    card.dataset.endereco = textoEndereco(pedido.endereco_entrega);
+
+    const cabecalho = criar("div", "pedidoCabecalho");
+    cabecalho.append(criar("span", "statusBadge aguardando", coluna));
+    const tempo = criar("time", null, textoTempo(pedido.data_pedido));
+    tempo.dateTime = pedido.data_pedido;
+    cabecalho.append(tempo);
+
+    const rodape = criar("div", "pedidoRodape");
+    rodape.append(criar("strong", null, formatarMoeda(pedido.valor_total)));
+
+    const acoes = criar("div", "pedidoAcoes");
+    const botao = criar("button", "botaoPrimario", cfg.texto);
+    botao.type = "button";
+    botao.dataset.acao = cfg.botao;
+    botao.disabled = estado.ocupados.has(pedido.cod_pedido);
+    acoes.append(botao);
+
+    if (cfg.botaoCancelar) {
+      const cancelar = criar("button", "botaoSecundario", "Cancelar");
+      cancelar.type = "button";
+      cancelar.dataset.acao = "cancelar";
+      cancelar.disabled = estado.ocupados.has(pedido.cod_pedido);
+      acoes.append(cancelar);
+    }
+    rodape.append(acoes);
+
+    card.append(
+      cabecalho,
+      criar("h3", null, `Pedido de ${pedido.comprador}`),
+      criar("span", "dadoTitulo", "Produtos:"),
+      criar("p", null, resumoItens(pedido.itens)),
+      rodape
+    );
+    return card;
+  }
+
+  function criarSetaHistorico() {
+    const seta = criar("a", "setaHistorico");
+    seta.href = PAGINA_HISTORICO;
+    seta.setAttribute("aria-label", "Ver todos os pedidos no histórico");
+    seta.append(criar("i", "bi bi-arrow-down"));
+    return seta;
+  }
+
+  // 4º pedido da coluna: só uma "espiada" esmaecida (fade), sem interação.
+  function criarPreviaHistorico(pedido, coluna) {
+    const previa = criar("div", "previaMais");
+    previa.setAttribute("aria-hidden", "true");
+    previa.inert = true;
+    previa.append(criarCard(pedido, coluna));
+    return previa;
+  }
+
+  function renderizar() {
+    for (const coluna of Object.keys(CONFIG_COLUNAS)) {
+      const lista = document.querySelector(`[data-lista-status="${coluna}"]`);
+      const contador = lista.closest(".colunaPedidos").querySelector(".contadorColunaPedidos");
+
+      let pedidos = estado.pedidos.filter((p) => colunaDoPedido(p) === coluna);
+      contador.textContent = pedidos.length;
+
+      if (coluna === "Pronto") {
+        // Mais recentes primeiro; o que acabou de ser marcado pronto vai ao topo.
+        const momento = (p) => estado.prontoEm.get(p.cod_pedido) ?? new Date(p.data_pedido).getTime();
+        pedidos = pedidos.sort((a, b) => momento(b) - momento(a));
+      } else {
+        pedidos = pedidos.sort((a, b) => new Date(a.data_pedido) - new Date(b.data_pedido));
       }
 
-      function atualizarPedido(pedido, status) {
-        pedido.dataset.status = status;
-        pedido.classList.remove("novo", "preparo", "pronto");
+      const visiveis = pedidos.slice(0, LIMITE_POR_COLUNA);
+      const excedentes = pedidos.slice(LIMITE_POR_COLUNA);
 
-        const badge = pedido.querySelector(".statusBadge");
-        const acoes = pedido.querySelector(".pedidoAcoes");
-        const historico = historicoAlteracoes.get(pedido.dataset.pedidoId) || [];
+      const elementos = visiveis.map((p) => criarCard(p, coluna));
 
-        badge.textContent = status;
-
-        if (status === "Pendente") {
-          pedido.classList.add("novo");
-          badge.className = "statusBadge aguardando";
-          acoes.innerHTML = '<button type="button" class="botaoPrimario" data-acao="iniciar-preparo">Iniciar preparo</button>';
-        } else if (status === "Em preparo") {
-          pedido.classList.add("preparo");
-          badge.className = "statusBadge aguardando";
-          acoes.innerHTML = '<button type="button" class="botaoPrimario" data-acao="marcar-pronto">Marcar como pronto</button>';
-        } else {
-          pedido.classList.add("pronto");
-          badge.className = "statusBadge entregue";
-          acoes.innerHTML = '<button type="button" class="botaoPrimario" data-acao="escolher-entregador">Escolher entregador</button>';
-        }
-
-        // A seta só aparece enquanto houver uma alteração ainda não salva.
-        if (historico.length > 0) {
-          const botaoReverter = document.createElement("button");
-          botaoReverter.type = "button";
-          botaoReverter.className = "botaoReverterPedido";
-          botaoReverter.dataset.acao = "reverter";
-          botaoReverter.setAttribute("aria-label", "Reverter última alteração");
-          botaoReverter.title = "Reverter última alteração";
-          botaoReverter.innerHTML = '<i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>';
-          acoes.appendChild(botaoReverter);
-        }
-
-        const destino = document.querySelector('[data-lista-status="' + status + '"]');
-        destino.appendChild(pedido);
+      if (excedentes.length) {
+        elementos.push(criarPreviaHistorico(excedentes[0], coluna), criarSetaHistorico());
       }
-
-      function salvarStatusLocalmente() {
-        const estados = {};
-        document.querySelectorAll(".listaPedidosColuna .pedido").forEach((pedido) => {
-          estados[pedido.dataset.pedidoId] = pedido.dataset.status;
-        });
-
-        try {
-          localStorage.setItem(CHAVE_LOCAL_STORAGE, JSON.stringify(estados));
-
-          // Salvar confirma os estados atuais e encerra o histórico reversível.
-          historicoAlteracoes.clear();
-          document.querySelectorAll(".listaPedidosColuna .pedido").forEach((pedido) => {
-            atualizarPedido(pedido, pedido.dataset.status);
-          });
-
-          mensagemSalvamento.textContent = "Alterações salvas.";
-          mensagemSalvamento.classList.add("salvamentoSucesso");
-          atualizarContadores();
-        } catch (erro) {
-          mensagemSalvamento.textContent = "Não foi possível salvar as alterações neste navegador.";
-          mensagemSalvamento.classList.remove("salvamentoSucesso");
-        }
+      if (!elementos.length) {
+        elementos.push(criar("p", "colunaVazia", "Nenhum pedido por aqui."));
       }
+      lista.replaceChildren(...elementos);
+    }
 
-      function carregarStatusSalvo() {
-        try {
-          const dadosSalvos = localStorage.getItem(CHAVE_LOCAL_STORAGE);
-          if (!dadosSalvos) return;
+    if (elNotificacao) {
+      elNotificacao.textContent = estado.pedidos.filter((p) => p.status === "Pendente").length;
+    }
+  }
 
-          const estados = JSON.parse(dadosSalvos);
-          Object.entries(estados).forEach(([id, status]) => {
-            if (!["Pendente", "Em preparo", "Pronto"].includes(status)) return;
-            const pedido = document.querySelector('[data-pedido-id="' + id + '"]');
-            if (pedido && pedido.closest(".colunasPedidos")) {
-              historicoAlteracoes.delete(id);
-              atualizarPedido(pedido, status);
-            }
-          });
-        } catch (erro) {
-          console.warn("Não foi possível recuperar os pedidos salvos.", erro);
-        }
-      }
+  /* ================= Backend ================= */
 
-      quadro.addEventListener("click", (evento) => {
-        const botao = evento.target.closest("button[data-acao]");
-        if (!botao) return;
+  async function carregarPedidos() {
+    try {
+      const dados = await requisicao("/loja/pedidos");
+      estado.pedidos = dados.pedidos;
+      renderizar();
+    } catch (erro) {
+      mostrarMensagem(`Não foi possível carregar os pedidos: ${erro.message}`);
+    }
+  }
 
-        const pedido = botao.closest(".pedido");
-        if (!pedido) return;
+  async function avancarPedido(codPedido, acaoBotao) {
+    estado.ocupados.add(codPedido);
+    renderizar();
 
-        if (botao.dataset.acao === "escolher-entregador") {
-          abrirModalEntregador(pedido);
-          return;
-        }
-
-        const id = pedido.dataset.pedidoId;
-        const statusAtual = pedido.dataset.status;
-        const historico = historicoAlteracoes.get(id) || [];
-        let proximoStatus = null;
-
-        if (botao.dataset.acao === "iniciar-preparo" && statusAtual === "Pendente") {
-          proximoStatus = "Em preparo";
-          historico.push(statusAtual);
-        } else if (botao.dataset.acao === "marcar-pronto" && statusAtual === "Em preparo") {
-          proximoStatus = "Pronto";
-          historico.push(statusAtual);
-        } else if (botao.dataset.acao === "reverter" && historico.length > 0) {
-          proximoStatus = historico.pop();
-        }
-
-        if (!proximoStatus) return;
-
-        if (historico.length > 0) {
-          historicoAlteracoes.set(id, historico);
-        } else {
-          historicoAlteracoes.delete(id);
-        }
-
-        atualizarPedido(pedido, proximoStatus);
-        atualizarContadores();
-        mensagemSalvamento.textContent = "Há alterações não salvas.";
-        mensagemSalvamento.classList.remove("salvamentoSucesso");
+    try {
+      const resp = await requisicao(`/loja/pedidos/${codPedido}/status`, {
+        method: "PATCH",
+        body: JSON.stringify({ acao: ACAO_BACKEND[acaoBotao] }),
       });
 
-      /* =====================================================
-         ESCOLHER ENTREGADOR
-         ===================================================== */
-
-      const CHAVE_ENTREGAS = "cafezin_gestor_pedidos_entregas";
-
-      // Entregadores da tabela Entregador/Usuario (hardcoded por enquanto).
-      const ENTREGADORES = [
-        { id: 1, nome: "Lucas Oliveira",   telefone: "(32) 98811-2234" },
-        { id: 2, nome: "Fernanda Costa",   telefone: "(32) 98722-9981" },
-        { id: 3, nome: "Rafael Almeida",   telefone: "(32) 98633-4456" },
-        { id: 4, nome: "Bruno Carvalho",   telefone: "(32) 98844-5566" },
-        { id: 5, nome: "Diego Martins",    telefone: "(32) 98755-6677" },
-        { id: 6, nome: "Juliana Ferreira", telefone: "(32) 98666-7788" },
-        { id: 7, nome: "Thiago Rocha",     telefone: "(32) 98577-8899" },
-        { id: 8, nome: "Camila Nunes",     telefone: "(32) 98488-9900" }
-      ];
-
-      const modalEntregadores = document.getElementById("modalEntregadores");
-      const listaModalEntregadores = document.getElementById("listaEntregadoresModal");
-      const listaEntregas = document.querySelector(".listaEntregas");
-      let pedidoEmEscolha = null;
-
-      function escaparHtml(texto) {
-        const mapa = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-        return String(texto).replace(/[&<>"']/g, (c) => mapa[c]);
+      const pedido = estado.pedidos.find((p) => p.cod_pedido === codPedido);
+      if (pedido) pedido.status = resp.status;
+      if (COLUNA_POR_STATUS[resp.status] === "Pronto") {
+        estado.prontoEm.set(codPedido, Date.now());
       }
-
-      function montarListaEntregadores() {
-        listaModalEntregadores.innerHTML = ENTREGADORES.map((e) =>
-          '<li class="entregadorOpcao">' +
-            '<i class="bi bi-person-circle entregadorAvatar" aria-hidden="true"></i>' +
-            '<div class="entregadorDados">' +
-              "<strong>" + escaparHtml(e.nome) + "</strong>" +
-              "<span>" + escaparHtml(e.telefone) + "</span>" +
-            "</div>" +
-            '<button type="button" class="botaoPrimario" data-entregador-id="' + e.id + '">Selecionar</button>' +
-          "</li>"
-        ).join("");
+      if (resp.status === "Entregue" || resp.status === "Cancelado") {
+        // finalizado ou cancelado: sai das colunas (continua no histórico)
+        estado.pedidos = estado.pedidos.filter((p) => p.cod_pedido !== codPedido);
+        estado.prontoEm.delete(codPedido);
+        mostrarMensagem(
+          `Pedido #${codPedido} ${resp.status === "Entregue" ? "finalizado" : "cancelado"}.`,
+          true
+        );
+      } else {
+        mostrarMensagem(`Pedido #${codPedido} atualizado.`, true);
       }
+    } catch (erro) {
+      mostrarMensagem(`Não foi possível atualizar o pedido #${codPedido}: ${erro.message}`);
+    } finally {
+      estado.ocupados.delete(codPedido);
+      renderizar();
+    }
+  }
 
-      function abrirModalEntregador(pedido) {
-        pedidoEmEscolha = pedido;
-        document.getElementById("modalEntregadoresPedido").textContent =
-          pedido.querySelector("h3").textContent;
-        document.body.classList.add("modalAberto");
-        listaModalEntregadores.scrollTop = 0;
-        modalEntregadores.showModal();
-      }
+  /* ================= Eventos ================= */
 
-      function adicionarCardEntrega(dados) {
-        const card = document.createElement("article");
-        card.className = "entrega aguardando";
-        card.dataset.pedidoId = dados.pedidoId;
-        card.dataset.entregaStatus = "Aguardando";
-        card.innerHTML =
-          '<div class="entregaCabecalho"><span class="statusBadge aguardando">Aguardando retirada</span><time>Agora</time></div>' +
-          '<div class="entregaInfo">' +
-            "<h3>" + escaparHtml(dados.titulo) + "</h3>" +
-            '<div class="entregaDado lojaEntrega"><i class="bi bi-truck"></i>' +
-              '<div><span class="dadoTitulo">Entregador(a): </span><strong>' + escaparHtml(dados.entregador) + "</strong></div></div>" +
-            '<div class="entregaDado produtosEntrega"><i class="bi bi-bag"></i>' +
-              '<div><span class="dadoTitulo">Produtos:</span><p><strong>' + escaparHtml(dados.produtos) + "</strong></p></div></div>" +
-            '<div class="entregaDado enderecoEntrega"><i class="bi bi-geo-alt"></i>' +
-              '<div><span class="dadoTitulo">Entrega: </span><strong>' + escaparHtml(dados.endereco) + "</strong></div></div>" +
-          "</div>" +
-          '<div class="entregaRodape"><strong>' + escaparHtml(dados.valor) + '</strong><span class="avisoSomenteLeitura">Aguardando entregador</span></div>';
-        listaEntregas.prepend(card);
-      }
+  elColunas.addEventListener("click", (evento) => {
+    const botao = evento.target.closest("button[data-acao]");
+    if (!botao || botao.disabled) return;
 
-      function lerEntregasSalvas() {
-        try {
-          return JSON.parse(localStorage.getItem(CHAVE_ENTREGAS)) || {};
-        } catch (erro) {
-          return {};
-        }
-      }
+    const card = botao.closest(".pedido");
+    if (botao.dataset.acao === "cancelar" &&
+        !confirm(`Cancelar o pedido #${card.dataset.pedidoId}? Essa ação não pode ser desfeita.`)) {
+      return;
+    }
+    avancarPedido(Number(card.dataset.pedidoId), botao.dataset.acao);
+  });
 
-      function salvarEntrega(dados) {
-        try {
-          const entregas = lerEntregasSalvas();
-          entregas[dados.pedidoId] = dados;
-          localStorage.setItem(CHAVE_ENTREGAS, JSON.stringify(entregas));
-          return true;
-        } catch (erro) {
-          return false;
-        }
-      }
+  /* ================= Início ================= */
 
-      function carregarEntregasSalvas() {
-        Object.values(lerEntregasSalvas()).forEach((dados) => {
-          const pedido = document.querySelector('.colunasPedidos [data-pedido-id="' + dados.pedidoId + '"]');
-          if (pedido) pedido.remove();
-          if (!listaEntregas.querySelector('[data-pedido-id="' + dados.pedidoId + '"]')) {
-            adicionarCardEntrega(dados);
-          }
-        });
-      }
+  carregarPedidos();
 
-      function atribuirEntregador(pedido, entregador) {
-        const dados = {
-          pedidoId: pedido.dataset.pedidoId,
-          titulo: pedido.querySelector("h3").textContent,
-          produtos: pedido.querySelector("p").textContent,
-          endereco: pedido.dataset.endereco || "Endereço não informado",
-          valor: pedido.querySelector(".pedidoRodape strong").textContent,
-          entregador: entregador.nome
-        };
-
-        const salvou = salvarEntrega(dados);
-        adicionarCardEntrega(dados);
-        historicoAlteracoes.delete(dados.pedidoId);
-        pedido.remove();
-        atualizarContadores();
-
-        if (salvou) {
-          mensagemSalvamento.textContent = dados.titulo + " enviado para entrega com " + entregador.nome + ".";
-          mensagemSalvamento.classList.add("salvamentoSucesso");
-        } else {
-          mensagemSalvamento.textContent = "Pedido enviado, mas não foi possível salvar neste navegador.";
-          mensagemSalvamento.classList.remove("salvamentoSucesso");
-        }
-      }
-
-      listaModalEntregadores.addEventListener("click", (evento) => {
-        const botao = evento.target.closest("button[data-entregador-id]");
-        if (!botao || !pedidoEmEscolha) return;
-
-        const entregador = ENTREGADORES.find((e) => String(e.id) === botao.dataset.entregadorId);
-        if (!entregador) return;
-
-        const pedido = pedidoEmEscolha;
-        modalEntregadores.close();
-        atribuirEntregador(pedido, entregador);
-      });
-
-      modalEntregadores.addEventListener("click", (evento) => {
-        if (evento.target === modalEntregadores || evento.target.closest("[data-fechar-modal]")) {
-          modalEntregadores.close();
-        }
-      });
-
-      modalEntregadores.addEventListener("close", () => {
-        document.body.classList.remove("modalAberto");
-        pedidoEmEscolha = null;
-      });
-
-      montarListaEntregadores();
-      carregarEntregasSalvas();
-
-      botaoSalvar.addEventListener("click", salvarStatusLocalmente);
-
-      carregarStatusSalvo();
-      atualizarContadores();
-    });
+  setInterval(() => {
+    if (estado.ocupados.size === 0) carregarPedidos();
+  }, INTERVALO_ATUALIZACAO);
+})();

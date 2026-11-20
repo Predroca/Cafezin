@@ -1,17 +1,6 @@
 (function () {
     "use strict";
 
-    const chaveHorarios = "cafezin.horariosFuncionamentoLoja";
-    const dias = [
-        { id: "segunda", nome: "Seg" },
-        { id: "terca", nome: "Ter" },
-        { id: "quarta", nome: "Qua" },
-        { id: "quinta", nome: "Qui" },
-        { id: "sexta", nome: "Sex" },
-        { id: "sabado", nome: "Sáb" },
-        { id: "domingo", nome: "Dom" }
-    ];
-
     const abas = Array.from(document.querySelectorAll(".perfilAbas [data-aba]"));
     const areaPaineis = document.getElementById("perfilPaineis");
     const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -121,158 +110,88 @@
         : abas[0].dataset.aba;
     abrirAba(abaInicial, { instantaneo: true });
 
+    // ------------------------------------------------------------------
+    // Integração com o backend (loja_bp.py): GET/PATCH /loja/perfil
+    // ------------------------------------------------------------------
+
+    // Ajuste para o endereço onde o Flask está rodando (sem barra no final).
+    // Se o front for servido pelo próprio Flask, pode deixar "" (mesma origem).
+    const API_URL = "http://127.0.0.1:5000";
+    const URL_PERFIL = API_URL + "/loja/perfil";
+
     const camposLoja = {};
-    document.querySelectorAll("[data-valor-para]").forEach(function (elemento) {
-        camposLoja[elemento.dataset.valorPara] = elemento.dataset.valorInicial || "";
-    });
-    camposLoja.foto_url = "";
-
     const aviso = document.getElementById("aviso");
+    const botoesEditar = Array.from(document.querySelectorAll("[data-abrir-modal]"));
     let temporizadorAviso;
-    let horariosSalvos = lerHorarios();
-    let temHorarioSalvo = lerSeHaHorarioSalvo();
 
-    function criarSemanaVazia() {
-        const semana = {};
-        dias.forEach(function (dia) {
-            semana[dia.id] = { aberto: false, abertura: "", fechamento: "" };
-        });
-        return semana;
-    }
-
-    function normalizarSemana(dados) {
-        const semana = criarSemanaVazia();
-        if (!dados || typeof dados !== "object") return semana;
-
-        dias.forEach(function (dia) {
-            const item = dados[dia.id];
-            if (!item || typeof item !== "object") return;
-            semana[dia.id] = {
-                aberto: item.aberto === true,
-                abertura: typeof item.abertura === "string" ? item.abertura : "",
-                fechamento: typeof item.fechamento === "string" ? item.fechamento : ""
-            };
-        });
-        return semana;
-    }
-
-    function lerSeHaHorarioSalvo() {
+    function obterToken() {
         try {
-            return localStorage.getItem(chaveHorarios) !== null;
+            return localStorage.getItem("token");
         } catch (erro) {
-            return false;
+            return null;
         }
     }
 
-    function lerHorarios() {
+    async function chamarApi(metodo, corpo) {
+        const token = obterToken();
+        if (!token) {
+            sairDaConta();
+            throw new Error("Sessão não encontrada. Entre novamente.");
+        }
+
+        const cabecalhos = { "Authorization": "Bearer " + token };
+        if (corpo) cabecalhos["Content-Type"] = "application/json";
+
+        let resposta;
         try {
-            const bruto = localStorage.getItem(chaveHorarios);
-            return bruto === null ? criarSemanaVazia() : normalizarSemana(JSON.parse(bruto));
+            resposta = await fetch(URL_PERFIL, {
+                method: metodo,
+                headers: cabecalhos,
+                body: corpo ? JSON.stringify(corpo) : undefined
+            });
         } catch (erro) {
-            return criarSemanaVazia();
-        }
-    }
-
-    function limparErroDia(linha) {
-        linha.querySelector(".erroDia").textContent = "";
-        linha.querySelectorAll("[data-abertura], [data-fechamento]").forEach(function (campo) {
-            campo.removeAttribute("aria-invalid");
-        });
-    }
-
-    function atualizarEstadoDia(linha) {
-        const aberto = linha.querySelector("[data-aberto]").checked;
-        const abertura = linha.querySelector("[data-abertura]");
-        const fechamento = linha.querySelector("[data-fechamento]");
-
-        abertura.disabled = !aberto;
-        fechamento.disabled = !aberto;
-        linha.querySelector("[data-status-dia]").textContent = aberto ? "Aberto" : "Fechado";
-        if (!aberto) limparErroDia(linha);
-    }
-
-    function preencherHorarios(semana) {
-        document.querySelectorAll(".horarioDia[data-dia]").forEach(function (linha) {
-            const dia = semana[linha.dataset.dia] || { aberto: false, abertura: "", fechamento: "" };
-            linha.querySelector("[data-aberto]").checked = dia.aberto;
-            linha.querySelector("[data-abertura]").value = dia.abertura;
-            linha.querySelector("[data-fechamento]").value = dia.fechamento;
-            atualizarEstadoDia(linha);
-            limparErroDia(linha);
-        });
-        document.getElementById("erroHorario").textContent = "";
-    }
-
-    function coletarHorarios() {
-        const semana = criarSemanaVazia();
-        document.querySelectorAll(".horarioDia[data-dia]").forEach(function (linha) {
-            semana[linha.dataset.dia] = {
-                aberto: linha.querySelector("[data-aberto]").checked,
-                abertura: linha.querySelector("[data-abertura]").value,
-                fechamento: linha.querySelector("[data-fechamento]").value
-            };
-        });
-        return semana;
-    }
-
-    function validarHorarios() {
-        const erroHorario = document.getElementById("erroHorario");
-        erroHorario.textContent = "";
-        let primeiroInvalido = null;
-
-        document.querySelectorAll(".horarioDia[data-dia]").forEach(function (linha) {
-            limparErroDia(linha);
-            if (!linha.querySelector("[data-aberto]").checked) return;
-
-            const abertura = linha.querySelector("[data-abertura]");
-            const fechamento = linha.querySelector("[data-fechamento]");
-            let mensagem = "";
-
-            if (!abertura.value || !fechamento.value) {
-                mensagem = "Informe os horários de abertura e fechamento.";
-            } else if (fechamento.value <= abertura.value) {
-                mensagem = "O fechamento deve ser depois da abertura.";
-            }
-
-            if (mensagem) {
-                linha.querySelector(".erroDia").textContent = mensagem;
-                [abertura, fechamento].forEach(function (campo) {
-                    campo.setAttribute("aria-invalid", "true");
-                });
-                if (!primeiroInvalido) primeiroInvalido = abertura.value ? fechamento : abertura;
-            }
-        });
-
-        if (!primeiroInvalido) return true;
-        erroHorario.textContent = "Revise os horários destacados antes de salvar.";
-        primeiroInvalido.focus();
-        return false;
-    }
-
-    function atualizarResumoHorarios() {
-        const resumo = document.getElementById("resumoHorario");
-        if (!temHorarioSalvo) {
-            resumo.textContent = "Não informada";
-            return;
+            throw new Error("Não foi possível conectar ao servidor.");
         }
 
-        const abertos = dias.filter(function (dia) {
-            return horariosSalvos[dia.id].aberto;
-        });
-        if (abertos.length === 0) {
-            resumo.textContent = "Fechado todos os dias";
-            return;
-        }
+        let dados = null;
+        try {
+            dados = await resposta.json();
+        } catch (erro) { /* resposta sem JSON (ex.: erro 500 em HTML) */ }
 
-        const itens = abertos.map(function (dia) {
-            const horario = horariosSalvos[dia.id];
-            return dia.nome + ": " + horario.abertura + " às " + horario.fechamento;
-        });
-        const fechados = dias.filter(function (dia) {
-            return !horariosSalvos[dia.id].aberto;
-        }).map(function (dia) { return dia.nome; });
-        if (fechados.length) itens.push("Fechado: " + fechados.join(", "));
-        resumo.textContent = itens.join(" · ");
+        if (resposta.status === 401) {
+            sairDaConta();
+            throw new Error("Sessão expirada. Entre novamente.");
+        }
+        if (!resposta.ok) {
+            throw new Error((dados && (dados.error || dados.msg)) || "Erro inesperado (" + resposta.status + ").");
+        }
+        return dados;
+    }
+
+    function textoHorario(abertura, fecha) {
+        if (abertura && fecha) return abertura + " às " + fecha;
+        if (abertura) return "Abre às " + abertura;
+        if (fecha) return "Fecha às " + fecha;
+        return "";
+    }
+
+    function aplicarPerfil(perfil) {
+        const endereco = perfil.endereco || {};
+
+        camposLoja.nome = perfil.nome || "";
+        camposLoja.cnpj = perfil.cnpj || "";
+        camposLoja.foto_url = perfil.foto_url || "";
+        camposLoja.email = perfil.email || "";
+        camposLoja.telefone = perfil.telefone || "";
+        camposLoja.nome_logradouro = endereco.nome_logradouro || "";
+        camposLoja.numero = endereco.numero || "";
+        camposLoja.bairro = endereco.bairro || "";
+        camposLoja.cidade = endereco.cidade || "";
+        camposLoja.estado = endereco.estado || "";
+        camposLoja.cep = endereco.cep || "";
+        camposLoja.horario_abertura = perfil.horario_abertura || "";
+        camposLoja.horario_fecha = perfil.horario_fecha || "";
+        camposLoja.horario_funcionamento = textoHorario(camposLoja.horario_abertura, camposLoja.horario_fecha);
     }
 
     function formatarValor(chave, valor) {
@@ -290,23 +209,13 @@
     function atualizarFoto() {
         const url = camposLoja.foto_url;
         const avatar = document.getElementById("fotoLoja");
-        const miniatura = document.getElementById("miniaturaFotoLoja");
-        const status = document.getElementById("statusFotoLoja");
 
-        [avatar, miniatura].forEach(function (imagem) {
-            imagem.hidden = !url;
-            imagem.onload = function () {
-                status.textContent = "Foto cadastrada";
-            };
-            imagem.onerror = function () {
-                imagem.hidden = true;
-                status.textContent = "Endereço informado; imagem indisponível";
-            };
-            if (url) imagem.src = url;
-            else imagem.removeAttribute("src");
-        });
-
-        if (!url) status.textContent = "Não informada";
+        avatar.hidden = !url;
+        avatar.onerror = function () {
+            avatar.hidden = true;
+        };
+        if (url) avatar.src = url;
+        else avatar.removeAttribute("src");
     }
 
     function atualizarResumo() {
@@ -315,10 +224,8 @@
             elemento.textContent = formatarValor(chave, camposLoja[chave] || "");
         });
 
-        const nome = camposLoja.nome || "Nome da loja";
-        document.getElementById("nomeLoja").textContent = nome;
+        document.getElementById("nomeLoja").textContent = camposLoja.nome || "Nome da loja";
         atualizarFoto();
-        atualizarResumoHorarios();
     }
 
     function mostrarAviso(mensagem) {
@@ -330,22 +237,52 @@
         }, 3600);
     }
 
-    document.querySelectorAll("[data-abrir-modal]").forEach(function (botao) {
-        botao.addEventListener("click", function () {
-            const modal = document.getElementById(botao.dataset.abrirModal);
-            const formulario = modal.querySelector("form[data-formulario]");
-
-            formulario.querySelectorAll("[name]").forEach(function (campo) {
-                campo.value = camposLoja[campo.name] || "";
-            });
-
-            if (formulario.dataset.formulario === "funcionamento") {
-                preencherHorarios(horariosSalvos);
-            }
-
-            modal.showModal();
+    function preencherFormulario(formulario) {
+        formulario.querySelectorAll("[name]").forEach(function (campo) {
+            campo.value = camposLoja[campo.name] || "";
         });
-    });
+        const erro = formulario.querySelector(".erroFormulario");
+        if (erro) erro.textContent = "";
+    }
+
+    function montarPayload(tipo, valores) {
+        if (tipo === "identificacao") {
+            return { nome: valores.nome, cnpj: valores.cnpj };
+        }
+        if (tipo === "contato") {
+            return { email: valores.email, telefone: valores.telefone };
+        }
+        if (tipo === "endereco") {
+            return {
+                endereco: {
+                    nome_logradouro: valores.nome_logradouro,
+                    numero: valores.numero,
+                    bairro: valores.bairro,
+                    cidade: valores.cidade,
+                    estado: valores.estado.toUpperCase(),
+                    cep: valores.cep
+                }
+            };
+        }
+        return {
+            horario_abertura: valores.horario_abertura,
+            horario_fecha: valores.horario_fecha
+        };
+    }
+
+    // Mesmas regras do backend, para avisar antes de enviar.
+    function validarFuncionamento(valores) {
+        const abertura = valores.horario_abertura;
+        const fecha = valores.horario_fecha;
+
+        if ((abertura && !fecha) || (!abertura && fecha)) {
+            return "Informe a abertura e o fechamento (ou deixe os dois vazios).";
+        }
+        if (abertura && fecha && fecha <= abertura) {
+            return "O fechamento deve ser depois da abertura.";
+        }
+        return "";
+    }
 
     document.querySelectorAll(".modalEditar").forEach(function (modal) {
         modal.querySelectorAll("[data-fechar-modal]").forEach(function (botao) {
@@ -359,62 +296,71 @@
         });
     });
 
-    document.querySelectorAll("form[data-formulario]").forEach(function (formulario) {
-        formulario.addEventListener("submit", function (evento) {
-            evento.preventDefault();
+    botoesEditar.forEach(function (botao) {
+        // só libera a edição depois que os dados do servidor chegarem
+        botao.disabled = true;
 
-            let agendaAtualizada = false;
-            if (formulario.dataset.formulario === "funcionamento") {
-                if (!validarHorarios()) return;
-                horariosSalvos = coletarHorarios();
-                temHorarioSalvo = true;
-                try {
-                    localStorage.setItem(chaveHorarios, JSON.stringify(horariosSalvos));
-                    agendaAtualizada = true;
-                } catch (erro) {
-                    agendaAtualizada = false;
-                }
-            }
-
-            formulario.querySelectorAll("[name]").forEach(function (campo) {
-                let valor = campo.value.trim();
-                if (campo.name === "estado") valor = valor.toUpperCase();
-                camposLoja[campo.name] = valor;
-            });
-
-            atualizarResumo();
-            formulario.closest("dialog").close();
-            if (formulario.dataset.formulario === "funcionamento" && !agendaAtualizada) {
-                mostrarAviso("Prévia atualizada. Não foi possível salvar a agenda neste navegador.");
-            } else if (formulario.dataset.formulario === "funcionamento") {
-                mostrarAviso("Prévia atualizada. A agenda semanal foi salva neste navegador.");
-            } else {
-                mostrarAviso("Prévia atualizada nesta página. Os dados não foram salvos no banco.");
-            }
+        botao.addEventListener("click", function () {
+            const modal = document.getElementById(botao.dataset.abrirModal);
+            preencherFormulario(modal.querySelector("form[data-formulario]"));
+            modal.showModal();
         });
     });
 
-    document.querySelectorAll(".horarioDia[data-dia]").forEach(function (linha) {
-        linha.querySelector("[data-aberto]").addEventListener("change", function () {
-            atualizarEstadoDia(linha);
-            document.getElementById("erroHorario").textContent = "";
-        });
+    document.querySelectorAll("form[data-formulario]").forEach(function (formulario) {
+        const tipo = formulario.dataset.formulario;
+        const erro = formulario.querySelector(".erroFormulario");
+        const botaoSalvar = formulario.querySelector('button[type="submit"]');
 
-        linha.querySelectorAll("[data-abertura], [data-fechamento]").forEach(function (campo) {
-            campo.addEventListener("input", function () {
-                limparErroDia(linha);
-                document.getElementById("erroHorario").textContent = "";
+        formulario.addEventListener("submit", async function (evento) {
+            evento.preventDefault();
+            erro.textContent = "";
+
+            const valores = {};
+            formulario.querySelectorAll("[name]").forEach(function (campo) {
+                valores[campo.name] = campo.value.trim();
             });
+
+            if (tipo === "funcionamento") {
+                const mensagem = validarFuncionamento(valores);
+                if (mensagem) {
+                    erro.textContent = mensagem;
+                    return;
+                }
+            }
+
+            botaoSalvar.disabled = true;
+            try {
+                const perfil = await chamarApi("PATCH", montarPayload(tipo, valores));
+                aplicarPerfil(perfil);
+                atualizarResumo();
+                formulario.closest("dialog").close();
+                mostrarAviso("Dados salvos com sucesso.");
+            } catch (falha) {
+                erro.textContent = falha.message;
+            } finally {
+                botaoSalvar.disabled = false;
+            }
         });
     });
 
     document.getElementById("descartarHorario").addEventListener("click", function () {
-        const formulario = document.querySelector('form[data-formulario="funcionamento"]');
-        formulario.querySelectorAll("[name]").forEach(function (campo) {
-            campo.value = camposLoja[campo.name] || "";
-        });
-        preencherHorarios(horariosSalvos);
+        preencherFormulario(document.querySelector('form[data-formulario="funcionamento"]'));
     });
+
+    async function carregarPerfil() {
+        try {
+            const perfil = await chamarApi("GET");
+            aplicarPerfil(perfil);
+            atualizarResumo();
+            botoesEditar.forEach(function (botao) {
+                botao.disabled = false;
+            });
+        } catch (falha) {
+            mostrarAviso("Não foi possível carregar os dados da loja: " + falha.message);
+        }
+    }
+
 
     const modalSair = document.getElementById("modalSair");
     const botaoCancelarSaida = document.getElementById("cancelarSair");
@@ -451,5 +397,5 @@
         window.location.replace("index.html");
     }
 
-    atualizarResumo();
+    carregarPerfil();
 })();

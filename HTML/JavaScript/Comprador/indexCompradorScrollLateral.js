@@ -39,5 +39,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Estado inicial (e depois que as imagens carregarem e mudarem a largura)
         atualizarDegrades();
         window.addEventListener('load', atualizarDegrades);
+
+        // Os cards chegam depois, via fetch (secoesInicio.js): recalcula quando a lista mudar
+        new MutationObserver(atualizarDegrades).observe(lista, { childList: true });
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(atualizarDegrades).observe(lista);
+        }
     });
 });

@@ -169,6 +169,11 @@
                 );
             });
 
+            // Reaplica os filtros agora que os cards existem
+            if (typeof window.atualizarFiltrosProdutos === "function") {
+                window.atualizarFiltrosProdutos();
+            }
+
         } catch (erro) {
             console.error(
                 "Erro ao carregar produtos:",
@@ -223,11 +228,22 @@
         if (produto.foto_url) {
             const imagem = document.createElement("img");
 
-            imagem.src = produto.foto_url;
+            // foto_url vem do banco como "/uploads/produtos/<id>.jpg" (servido pela API)
+            imagem.src = urlFoto(produto.foto_url);
             imagem.alt = produto.nome || "Foto do produto";
             imagem.loading = "lazy";
 
-            imagem.onerror = () => imagem.remove();
+            // a imagem preenche toda a moldura, recortando sem distorcer
+            Object.assign(foto.style, { position: "relative", overflow: "hidden" });
+            Object.assign(imagem.style, {
+                position: "absolute", inset: "0", width: "100%", height: "100%",
+                objectFit: "cover", display: "block"
+            });
+
+            imagem.onerror = () => {
+                console.warn("Imagem não encontrada:", imagem.src);
+                imagem.remove();
+            };
 
             foto.appendChild(imagem);
         }
@@ -334,6 +350,13 @@
     // =====================================================
     // FUNÇÕES AUXILIARES
     // =====================================================
+
+    // "/uploads/produtos/x.jpg" -> "http://localhost:5000/uploads/produtos/x.jpg"
+    function urlFoto(caminho) {
+        if (!caminho) return "";
+        if (/^(https?:|data:|blob:)/i.test(caminho)) return caminho;
+        return caminho.startsWith("/") ? API_URL + caminho : caminho;
+    }
 
     function formatarMoeda(valor) {
         return Number(valor || 0).toLocaleString(

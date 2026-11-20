@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
     carregarLojasPopulares();
 });
@@ -71,10 +70,18 @@ function criarCardLoja(loja) {
     const produtos = (loja.produtos || [])
         .slice(0, 5);
 
+    let cardsProdutos = "";
+
+    // Cria os cards utilizando for...of
+    for (const produto of produtos) {
+        cardsProdutos += criarCardProduto(produto, loja);
+    }
+
     bloco.innerHTML = `
         <div class="lojaTopo">
 
-            <article class="lojaCard">
+            <article class="lojaCard"
+                data-cod-loja="${escaparHTML(loja.cod_loja)}">
 
                 <div class="logoLoja">
                     ${escaparHTML(iniciais)}
@@ -117,9 +124,7 @@ function criarCardLoja(loja) {
         </div>
 
         <div class="listaProdutos listaProdutosLoja">
-
-            ${produtos.map(produto => criarCardProduto(produto)).join("")}
-
+            ${cardsProdutos}
         </div>
     `;
 
@@ -127,13 +132,13 @@ function criarCardLoja(loja) {
 }
 
 // Cria cada card de produto
-function criarCardProduto(produto) {
+function criarCardProduto(produto, loja) {
 
     const imagem = produto.foto_url
         ? `
             <img
-                src="${escaparHTML(produto.foto_url)}"
-                alt="${escaparHTML(produto.nome)}"
+                src="http://localhost:5000${escaparHTML(produto.foto_url)}"
+                alt="http://localhost:5000${escaparHTML(produto.nome)}"
                 class="imagemProduto"
             >
         `
@@ -145,7 +150,13 @@ function criarCardProduto(produto) {
         `;
 
     return `
-        <article class="produtoCard" role="link" tabindex="0" data-cod-produto="${escaparHTML(produto.cod_produto)}">
+        <article class="produtoCard"
+            data-cod-produto="${escaparHTML(produto.cod_produto)}"
+            data-nome="${escaparHTML(produto.nome)}"
+            data-preco="${escaparHTML(produto.preco)}"
+            data-foto="${escaparHTML(produto.foto_url)}"
+            data-cod-loja="${escaparHTML(loja.cod_loja)}"
+            data-nome-loja="${escaparHTML(loja.nome)}">
 
             ${imagem}
 
@@ -169,6 +180,7 @@ function criarCardProduto(produto) {
 
             <button
                 class="adicionar"
+                type="button"
                 data-produto="${produto.cod_produto}"
                 aria-label="Adicionar ${escaparHTML(produto.nome)}"
             >
@@ -189,4 +201,3 @@ function escaparHTML(valor) {
         "'": "&#39;"
     })[caractere]);
 }
-
