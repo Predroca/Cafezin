@@ -34,7 +34,28 @@ def erro_banco(erro):
     db.session.rollback()
     return {"error": f"erro ao acessar o banco de dados: {erro}"}, 500
 
+@catalogo_bp.route("/lojas/<int:cod_loja>/avaliacoes", methods=["GET"])
+def avaliacoes_da_loja(cod_loja):
+    if db.session.get(Loja, cod_loja) is None:
+        return {"error": "loja não encontrada"}, 404
 
+    limite, offset = _paginacao(padrao=50, maximo=50)
+
+    linhas = (
+        db.session.query(Usuario.nome, AvaliacaoLoja)
+        .select_from(AvaliacaoLoja)
+        .join(Pedido, Pedido.cod_pedido == AvaliacaoLoja.cod_pedido)
+        .join(Comprador, Comprador.cod_comprador == Pedido.cod_comprador)
+        .join(Usuario, Usuario.cod_usuario == Comprador.cod_usuario)
+        .filter(Pedido.cod_loja == cod_loja)
+        .order_by(AvaliacaoLoja.data.desc(), AvaliacaoLoja.horario.desc())
+        .limit(limite)
+        .offset(offset)
+        .all()
+    )
+
+    return {"avaliacoes": [_avaliacao_json(nome, a) for nome, a in linhas]}
+    
 @catalogo_bp.route("/produtos", methods=["GET"])
 def catalogo():
     cod_categoria = request.args.get("categoria", type=int)
