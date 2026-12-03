@@ -11,6 +11,20 @@
     <link rel="stylesheet" href="CSS/perfilComprador.css">
 </head>
 <body id="topo">
+    <!--
+        GUIA PARA O BACK (rotas)
+        #contadorSacola .............. quantidade total de itens (número do ícone da sacola)
+        .itemSacola .................. um produto da sacola (criado pelo sacola.js a partir do sacolaDados.js),
+                                       com o atributo data-produto-id
+        .quantidadeValor ............. quantidade escolhida do produto
+        .precoTotalItem .............. preço unitário x quantidade do produto
+        #resumoQuantidadeProdutos .... número entre parênteses em "Produtos (2)"
+        #resumoSubtotal .............. soma dos produtos selecionados
+        #resumoFrete ................. valor do frete (ou "Grátis")
+        #resumoTotal ................. subtotal + frete
+        #botaoQuantidadeProdutos ..... número entre parênteses em "Continuar (2)"
+        Sacola vazia: o estado vazio (#estadoVazio) aparece no lugar de tudo (mesmo layout do perfil).
+    -->
     <header class="navComprador">
         <div class="container navCompradorConteudo">
             <a class="logoComprador" href="indexComprador.html" aria-label="Cafézin - página inicial">Cafézin</a>
@@ -170,6 +184,7 @@
 <script src="JavaScript/Comprador/cabecalhoEtapas.js"></script>
 <script src="JavaScript/Comprador/abrirProduto.js"></script>
 <script src="JavaScript/Comprador/sacola.js"></script>
+<script src="JavaScript/Comprador/avatarHeader.js"></script>
 <script src="JavaScript/Comprador/enderecoEntrega.js"></script>
 </body>
 </html>

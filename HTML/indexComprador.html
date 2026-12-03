@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="CSS/main.css">
     <link rel="stylesheet" href="CSS/indexComp.css">
     <script src="JavaScript/Comprador/favoritarLoja.js"></script>
-    <script src="JavaScript/Comprador/abrirLoja.js"></script>
     <div vw class="enabled"> <div vw-access-button class="active"></div> <div vw-plugin-wrapper> <div class="vw-plugin-top-wrapper"></div> </div> </div> <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script> <script> new window.VLibras.Widget('https://vlibras.gov.br/app'); </script>
 </head>
 <body id="topo">
@@ -46,7 +45,10 @@
 
     <main>
         <!-- Apresentação -->
-        <section class="heroComprador" id="inicio" style="background-image: url('img/indexComprador/CompradorBanner.svg'); background-size: 100%;">
+        <section class="heroComprador" id="inicio" style="background-image: url('img/indexComprador/CompradorBanner.svg'); 
+                    background-repeat: no-repeat;
+                    background-size: cover;
+                    background-position: right;">
             <div class="container heroConteudo">
                 <div class="heroTexto">
                     <h1>Para começar bem o dia,<br>que tal um <span>Cafézin</span>?</h1>
@@ -62,24 +64,21 @@
         </section>
 
         <!-- Categorias -->
-            <section class="secaoPadrao" aria-labelledby="titulo-categorias">
+        <section class="secaoPadrao" aria-labelledby="titulo-categorias">
             <div class="container">
                 <div class="cabecalhoSecao">
                     <h2 id="titulo-categorias">Categorias</h2>
                 </div>
 
-                <div class="Categorias">
-                    <div class="listaCategorias">
-                   
-                    <a class="categoria doce" href="pesquisa.html?q=Doce&tab=1"><span class="corDoce"><img src="icones/iconesLanches/Bolo.svg" alt=""></span><b>Doces</b></a>
-                    <a class="categoria cafe" href="pesquisa.html?q=Café&tab=1"><span class="corCafe"><img src="icones/iconesLanches/Cafe.svg" alt=""></span><b>Cafés</b></a>
-                    <a class="categoria bebida" href="pesquisa.html?q=Bebida&tab=1"><span class="corBebida"><img src="icones/iconesLanches/Copo.svg" alt=""></span><b>Bebidas</b></a>
-                    <a class="categoria pao" href="pesquisa.html?q=Pão&tab=1"><span class="corManha"><img src="icones/iconesLanches/Pão.svg" alt=""></span><b>Pães</b></a>
-                    <a class="categoria salgado" href="pesquisa.html?q=Salgado&tab=1"><span class="corSalgado"><img src="icones/iconesLanches/Salgados.svg" alt=""></span><b>Salgados</b></a>
-                    <a class="categoria sanduiche" href="pesquisa.html?q=Sanduíche&tab=1"><span class="corSanduiche"><img src="icones/iconesLanches/Sanduíches.svg" alt=""></span><b>Sanduíches</b></a>
-                    <a class="categoria sorvete" href="pesquisa.html?q=Sorvete&tab=1"><span class="corSorvete"><img src="icones/iconesLanches/Sorvetes.svg" alt=""></span><b>Sorvetes</b></a>
-                    <a class="categoria chocolate" href="pesquisa.html?q=Chocolate&tab=1"><span class="corChocolate"><img src="icones/iconesLanches/Chocolates.svg" alt=""></span><b>Chocolates</b></a>
-                </div>
+                <div class="listaCategorias">
+                    <a class="categoria catDoces" href="#produtos"><span><img src="img/indexComprador/iconesLanches/Cupcake.svg" alt=""></span><b>Doces</b></a>
+                    <a class="categoria catCafes" href="#produtos"><span><img src="img/indexComprador/iconesLanches/Cafe.svg" alt=""></span><b>Cafés</b></a>
+                    <a class="categoria catBebidas" href="#produtos"><span><img src="img/indexComprador/iconesLanches/Copo.svg" alt=""></span><b>Bebidas</b></a>
+                    <a class="categoria catPaes" href="#produtos"><span><img src="img/indexComprador/iconesLanches/Pão.svg" alt=""></span><b>Pães</b></a>
+                    <a class="categoria catSalgados" href="#produtos"><span><img src="img/indexComprador/iconesLanches/Salgados.svg" alt=""></span><b>Salgados</b></a>
+                    <a class="categoria catSanduiches" href="#produtos"><span><img src="img/indexComprador/iconesLanches/Sanduíches.svg" alt=""></span><b>Sanduíches</b></a>
+                    <a class="categoria catSorvetes" href="#produtos"><span><img src="img/indexComprador/iconesLanches/Sorvetes.svg" alt=""></span><b>Sorvetes</b></a>
+                    <a class="categoria catChocolates" href="#produtos"><span><img src="img/indexComprador/iconesLanches/Chocolates.svg" alt=""></span><b>Chocolates</b></a>
                 </div>
             </div>
         </section>
@@ -603,6 +602,8 @@
     <script src="JavaScript/Comprador/adicionarSacola.js"></script>
     <script src="JavaScript/Comprador/abrirProduto.js"></script>
     <script src="JavaScript/Comprador/Pesquisa.js"></script>
+    <script src="JavaScript/Comprador/abrirLoja.js"></script>
     <script src="JavaScript/Comprador/pedidoConfirmado.js"></script>
+    <script src="JavaScript/Comprador/avatarHeader.js"></script>
 </body>
 </html>
