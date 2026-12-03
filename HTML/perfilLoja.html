@@ -343,110 +343,13 @@
         </div>
         <form class="formPerfilLoja" data-formulario="funcionamento">
             <div class="campo">
-                <label for="campoHorarioLoja">Horário cadastrado</label>
+                <label for="campoHorarioLoja">Horário de abertura</label>
                 <input id="campoHorarioLoja" name="horario_funcionamento" type="time">
             </div>
-            <fieldset class="horariosSemana">
-                <legend>Agenda semanal <small>Salva neste navegador</small></legend>
-
-                <div class="horarioDia" data-dia="segunda">
-                    <strong class="horarioDiaNome">Segunda-feira</strong>
-                    <label class="horarioControle">
-                        <input type="checkbox" data-aberto aria-label="Abrir às segundas-feiras">
-                        <span class="horarioControleTrilho" aria-hidden="true"></span>
-                        <span data-status-dia>Fechado</span>
-                    </label>
-                    <div class="horarioCampos">
-                        <label class="campoHorario"><span>Abertura</span><input type="time" data-abertura disabled></label>
-                        <label class="campoHorario"><span>Fechamento</span><input type="time" data-fechamento disabled></label>
-                    </div>
-                    <small class="erroCampo erroDia" aria-live="polite"></small>
-                </div>
-
-                <div class="horarioDia" data-dia="terca">
-                    <strong class="horarioDiaNome">Terça-feira</strong>
-                    <label class="horarioControle">
-                        <input type="checkbox" data-aberto aria-label="Abrir às terças-feiras">
-                        <span class="horarioControleTrilho" aria-hidden="true"></span>
-                        <span data-status-dia>Fechado</span>
-                    </label>
-                    <div class="horarioCampos">
-                        <label class="campoHorario"><span>Abertura</span><input type="time" data-abertura disabled></label>
-                        <label class="campoHorario"><span>Fechamento</span><input type="time" data-fechamento disabled></label>
-                    </div>
-                    <small class="erroCampo erroDia" aria-live="polite"></small>
-                </div>
-
-                <div class="horarioDia" data-dia="quarta">
-                    <strong class="horarioDiaNome">Quarta-feira</strong>
-                    <label class="horarioControle">
-                        <input type="checkbox" data-aberto aria-label="Abrir às quartas-feiras">
-                        <span class="horarioControleTrilho" aria-hidden="true"></span>
-                        <span data-status-dia>Fechado</span>
-                    </label>
-                    <div class="horarioCampos">
-                        <label class="campoHorario"><span>Abertura</span><input type="time" data-abertura disabled></label>
-                        <label class="campoHorario"><span>Fechamento</span><input type="time" data-fechamento disabled></label>
-                    </div>
-                    <small class="erroCampo erroDia" aria-live="polite"></small>
-                </div>
-
-                <div class="horarioDia" data-dia="quinta">
-                    <strong class="horarioDiaNome">Quinta-feira</strong>
-                    <label class="horarioControle">
-                        <input type="checkbox" data-aberto aria-label="Abrir às quintas-feiras">
-                        <span class="horarioControleTrilho" aria-hidden="true"></span>
-                        <span data-status-dia>Fechado</span>
-                    </label>
-                    <div class="horarioCampos">
-                        <label class="campoHorario"><span>Abertura</span><input type="time" data-abertura disabled></label>
-                        <label class="campoHorario"><span>Fechamento</span><input type="time" data-fechamento disabled></label>
-                    </div>
-                    <small class="erroCampo erroDia" aria-live="polite"></small>
-                </div>
-
-                <div class="horarioDia" data-dia="sexta">
-                    <strong class="horarioDiaNome">Sexta-feira</strong>
-                    <label class="horarioControle">
-                        <input type="checkbox" data-aberto aria-label="Abrir às sextas-feiras">
-                        <span class="horarioControleTrilho" aria-hidden="true"></span>
-                        <span data-status-dia>Fechado</span>
-                    </label>
-                    <div class="horarioCampos">
-                        <label class="campoHorario"><span>Abertura</span><input type="time" data-abertura disabled></label>
-                        <label class="campoHorario"><span>Fechamento</span><input type="time" data-fechamento disabled></label>
-                    </div>
-                    <small class="erroCampo erroDia" aria-live="polite"></small>
-                </div>
-
-                <div class="horarioDia" data-dia="sabado">
-                    <strong class="horarioDiaNome">Sábado</strong>
-                    <label class="horarioControle">
-                        <input type="checkbox" data-aberto aria-label="Abrir aos sábados">
-                        <span class="horarioControleTrilho" aria-hidden="true"></span>
-                        <span data-status-dia>Fechado</span>
-                    </label>
-                    <div class="horarioCampos">
-                        <label class="campoHorario"><span>Abertura</span><input type="time" data-abertura disabled></label>
-                        <label class="campoHorario"><span>Fechamento</span><input type="time" data-fechamento disabled></label>
-                    </div>
-                    <small class="erroCampo erroDia" aria-live="polite"></small>
-                </div>
-
-                <div class="horarioDia" data-dia="domingo">
-                    <strong class="horarioDiaNome">Domingo</strong>
-                    <label class="horarioControle">
-                        <input type="checkbox" data-aberto aria-label="Abrir aos domingos">
-                        <span class="horarioControleTrilho" aria-hidden="true"></span>
-                        <span data-status-dia>Fechado</span>
-                    </label>
-                    <div class="horarioCampos">
-                        <label class="campoHorario"><span>Abertura</span><input type="time" data-abertura disabled></label>
-                        <label class="campoHorario"><span>Fechamento</span><input type="time" data-fechamento disabled></label>
-                    </div>
-                    <small class="erroCampo erroDia" aria-live="polite"></small>
-                </div>
-            </fieldset>
+                        <div class="campo">
+                <label for="campoHorarioLoja">Horário de fechamento</label>
+                <input id="campoHorarioLoja" name="horario_funcionamento" type="time">
+            </div>
             <small class="erroCampo erroHorario" id="erroHorario" aria-live="polite"></small>
             <div class="formAcoes modalEditarAcoes">
                 <button class="botaoPrimario" type="submit"><i class="bi bi-check2" aria-hidden="true"></i> Salvar alterações</button>
