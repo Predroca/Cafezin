@@ -334,12 +334,12 @@ INSERT INTO Pagamento (tipo, data) VALUES
 -- CATEGORIA
 -- =========================================================
 INSERT INTO Categoria (nome_categoria) VALUES
-('Cafe'),
-('Pao'),
+('Cafés'),
+('Pães'),
 ('Doces'),
 ('Bebidas'),
 ('Salgados'),
-('Sanduiches'),
+('Sanduíches'),
 ('Sorvetes'),
 ('Chocolates');
 
