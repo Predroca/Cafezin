@@ -406,11 +406,10 @@ Usa as variáveis e fontes de main.css e a navegação/rodapé de indexComp.css.
     border: 1px solid rgba(75, 54, 42, .12);
     border-radius: var(--borda-arredondada-media);
     background: var(--cor-background);
-    transition: box-shadow var(--transicao-rapida), border-color var(--transicao-rapida);
+    transition: border-color var(--transicao-rapida);
 }
 .itemEndereco:hover, .itemPedido:hover, .itemFavorita:hover {
     border-color: rgba(147, 71, 26, .3);
-    box-shadow: 0 10px 22px rgba(45, 28, 22, .09);
 }
 
 .itemEndereco {
@@ -727,4 +726,13 @@ Usa as variáveis e fontes de main.css e a navegação/rodapé de indexComp.css.
     outline: 0;
     border-color: var(--cor-laranja-escuro);
     box-shadow: 0 0 0 3px rgba(225, 167, 104, .4);
+}
+
+/* Upload da foto em andamento */
+.avatarArea.enviando .avatar {
+    opacity: .6;
+}
+.avatarArea.enviando .avatarEditar {
+    cursor: progress;
+    pointer-events: none;
 }

@@ -89,9 +89,9 @@
 
     --borda-fina: 1px;
     --borda-media: 2px;
-    --borda-arredondada-pequena: 5px;
+    --borda-arredondada-pequena: 0px;
     --borda-arredondada-media: 10px;
-    --borda-arredondada-grande: 20px;
+    --borda-arredondada-grande: 15px;
     --borda-arredondada-completa: 999px;
 
     /* =====================

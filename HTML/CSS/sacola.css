@@ -592,3 +592,94 @@ botão embaixo. Sem sombra. */
         flex: 1;
     }
 }
+
+
+/* ===== Endereço de entrega (sacola) ===== */
+.listaEnderecos{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--espacamento-medio);
+}
+.opcaoEndereco{
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espacamento-medio);
+    padding: var(--espacamento-medio) var(--espacamento-grande);
+    border: var(--borda-media) solid rgba(75, 54, 42, 0.18);
+    border-radius: var(--borda-arredondada-media);
+    background-color: var(--cor-background);
+    color: var(--cor-marrom-escuro-2);
+    cursor: pointer;
+    transition: border-color var(--transicao-rapida), background-color var(--transicao-rapida);
+}
+.opcaoEndereco:hover{
+    border-color: var(--cor-laranja);
+}
+.opcaoEndereco:has(input:checked){
+    border-color: var(--cor-laranja-escuro);
+    background-color: var(--cor-background-alternativo);
+}
+.opcaoEndereco:has(input:focus-visible){
+    outline: var(--borda-media) solid var(--cor-laranja-claro);
+    outline-offset: 2px;
+}
+.opcaoEndereco input[type="radio"]{
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--cor-laranja);
+    cursor: pointer;
+}
+.textoEndereco{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.textoEndereco strong{
+    font-size: var(--fonte-normal);
+    font-weight: 600;
+}
+.textoEndereco span{
+    color: var(--cor-texto-secundario);
+    font-size: var(--fonte-pequena);
+    overflow-wrap: anywhere;
+}
+.enderecoVazio{
+    grid-column: 1 / -1;
+    padding: var(--espacamento-grande);
+    border: var(--borda-fina) dashed var(--cor-marrom-claro);
+    border-radius: var(--borda-arredondada-media);
+    color: var(--cor-texto-secundario);
+    font-size: var(--fonte-normal);
+    text-align: center;
+}
+.mensagemEndereco{
+    margin-top: var(--espacamento-medio);
+    color: var(--cor-texto-secundario);
+    font-size: var(--fonte-pequena);
+}
+.mensagemEndereco:empty{
+    display: none;
+}
+.mensagemEndereco.erroEndereco{
+    color: #9b2f24;
+    font-weight: 600;
+}
+.linhaGerenciarEnderecos{
+    margin-top: var(--espacamento-medio);
+}
+.itemSacola .botaoRemoverItem,
+.itemSacola .quantidadeItem button,
+.itemSacola input { cursor: pointer; }
+
+.linkProdutoSacola {
+    color: inherit;
+    text-decoration: none;
+}
+.linkProdutoSacola:hover,
+.linkProdutoSacola:focus-visible {
+    text-decoration: underline;
+}
