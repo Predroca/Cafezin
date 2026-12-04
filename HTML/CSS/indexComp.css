@@ -85,6 +85,9 @@ button, input {
 .buscaCabecalho button:hover {
     background: var(--cor-laranja-escuro);
 }
+.buscaCabecalhoMobile {
+    display: none;
+}
 .navLinks {
     display: flex;
     gap: var(--espacamento-grande);
@@ -156,6 +159,10 @@ button, input {
 }
 /* Hero */
 .heroComprador {
+    background-image: url('img/indexComprador/CompradorBanner.svg'); 
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: right;
     color: var(--cor-texto-claro);
 }
 .heroConteudo {
@@ -784,6 +791,10 @@ footer {
     }
 }
 @media (max-width: 700px) {
+    .heroComprador{
+        background-color: #3b2417 !important;
+        background-image: none !important; 
+    }
     .container {
         width: min(100% - 32px, 1180px);
     }
@@ -795,9 +806,28 @@ footer {
         font-size: var(--fonte-media);
     }
     .buscaCabecalho {
-        flex: 1;
-        width: auto;
-        margin-left: 0;
+        display: none;
+    }
+    .buscaCabecalhoMobile {
+        display: grid;
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        margin-left: auto;
+        border: 1px solid rgba(255, 243, 231, .28);
+        border-radius: 50%;
+        color: var(--cor-background-bege);
+        font-size: 1.15rem;
+        transition: background .2s ease, color .2s ease;
+    }
+    .buscaCabecalhoMobile:hover {
+        background: var(--cor-laranja);
+        color: var(--cor-texto-claro);
+    }
+    .buscaCabecalhoMobile:focus-visible {
+        outline: 3px solid var(--cor-laranja-claro);
+        outline-offset: 2px;
     }
     .heroConteudo {
         min-height: auto;
@@ -809,8 +839,88 @@ footer {
     .heroFoto {
         display: none;
     }
+    .lojaCard{
+        width: 100%;
+        height: auto;
+    }
+    .lojaTopo{
+        flex-direction: column-reverse;
+    }
     .listaCategorias {
-        grid-template-columns: repeat(3, 1fr);
+        display: flex;
+        justify-content: flex-start;
+        gap: 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 16px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .carouselCategorias {
+        position: relative;
+    }
+    .carouselCategorias::before,
+    .carouselCategorias::after {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 1;
+        width: 52px;
+        content: "";
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s ease;
+    }
+    .carouselCategorias::before {
+        left: 0;
+        background: linear-gradient(90deg, #fcf1ed 12%, rgba(252, 241, 237, 0));
+    }
+    .carouselCategorias::after {
+        right: 0;
+        background: linear-gradient(270deg, #fcf1ed 12%, rgba(252, 241, 237, 0));
+    }
+    .carouselCategorias.temCategoriasEsquerda::before,
+    .carouselCategorias.temCategoriasDireita::after {
+        opacity: 1;
+    }
+    .setaCategorias {
+        position: absolute;
+        top: 50%;
+        z-index: 2;
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        transform: translateY(-50%);
+        border: 1px solid rgba(115, 70, 48, .2);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .96);
+        box-shadow: 0 2px 8px rgba(59, 36, 23, .18);
+        color: var(--cor-laranja-escuro);
+        cursor: pointer;
+    }
+    .setaCategorias[hidden] {
+        display: none;
+    }
+    .setaCategorias:focus-visible {
+        outline: 3px solid var(--cor-laranja);
+        outline-offset: 2px;
+    }
+    .setaCategoriasEsquerda {
+        left: 6px;
+    }
+    .setaCategoriasDireita {
+        right: 6px;
+    }
+    .listaCategorias::-webkit-scrollbar {
+        display: none;
+    }
+    .listaCategorias .categoria {
+        flex: 0 0 92px;
+        width: 92px;
+        max-width: none;
+        scroll-snap-align: start;
     }
 
 }
@@ -834,11 +944,12 @@ footer {
 }
 
 @media (max-width: 500px) {
-    .perfil {
-        display: none;
+    .lojaCard{
+        width: 100%;
+        height: auto;
     }
-    .buscaCabecalho input {
-        font-size: .68rem;
+    .lojaTopo{
+        flex-direction: column-reverse;
     }
     .heroTexto h1 {
         font-size: 2.35rem;
@@ -956,10 +1067,6 @@ footer {
     margin-top: 20px;
     margin-bottom: 18px;
 }
-.lojaTopo .lojaCard {
-    flex: 0 1 460px;
-}
-
 
 .listaProdutosLoja {
     grid-template-columns: repeat(5, 1fr);

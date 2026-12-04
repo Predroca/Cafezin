@@ -10,6 +10,10 @@
   padding-top: 44px;
 }
 
+.buscaPesquisaMobile {
+  display: none;
+}
+
 .tituloPesquisa {
   margin: 0;
   color: var(--cor-marrom-escuro-2);
@@ -279,5 +283,36 @@
 
   .resultadosPesquisa {
     min-height: 360px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navCompradorConteudo {
+    gap: 8px;
+  }
+
+  .navComprador .buscaCabecalho {
+    display: none;
+  }
+
+  .conteudoPesquisa .buscaPesquisaMobile {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 22px;
+    padding-left: 10px;
+    background-color: rgba(255, 242, 222, 0.912);
+    border: 1px solid rgb(81, 65, 56);
+  }
+
+  .buscaPesquisaMobile input {
+    min-width: 0;
+    font-size: .72rem;
+
+  }
+
+  .buscaPesquisaMobile button {
+    flex: 0 0 31px;
   }
 }

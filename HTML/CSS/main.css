@@ -47,7 +47,7 @@
 
     --cor-texto: #000000;
     --cor-texto-claro: #ffffff;
-    --cor-texto-claro-alternativo: #fefefe;
+    --cor-texto-claro-alternativo: rgb(255, 239, 227);
     --cor-texto-secundario: #7f6f62;
 
     /* =====================
@@ -442,4 +442,64 @@ footer .footerSectionLists li img {
 
     
     .footerCopyright { margin-top: 30px; justify-content: center; text-align: center; }
+}
+/* Rodapé: tablet e celular, compartilhado entre todas as páginas */
+@media (min-width: 701px) and (max-width: 900px) {
+    .footerConteudo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: clamp(24px, 5vw, 48px);
+        row-gap: 30px;
+    }
+
+    footer .footerMarca {
+        grid-column: 1 / -1;
+        width: 100%;
+        height: auto;
+        align-items: center;
+    }
+
+    .footerLogoTexto { width: min(260px, 80vw); }
+}
+
+@media (max-width: 700px) {
+    footer { padding: 34px 18px 18px; }
+
+    .footerConteudo {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    footer .footerSection,
+    footer .footerSection .titulo {
+        min-width: 0;
+        align-items: center;
+        text-align: center;
+    }
+
+    footer .footerMarca {
+        width: 100%;
+        height: auto;
+        align-items: center;
+    }
+
+    .footerLogoTexto { width: min(260px, 78vw); }
+    .footerLogoImagem { width: min(100px, 28vw); margin-right: 0; }
+
+    footer .footerSectionLists {
+        width: min(100%, 340px);
+        align-items: center;
+    }
+
+    footer .footerSectionLists li {
+        justify-content: center;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .footerCopyright {
+        margin-top: 22px;
+        text-align: center;
+    }
+
+    .footerCopyright p { line-height: 1.5; overflow-wrap: anywhere; }
 }
