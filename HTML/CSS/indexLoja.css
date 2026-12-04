@@ -818,7 +818,10 @@ footer {
     .navLinks {
         display: none;
     }
- 
+    .painelLoja{
+        background-image: none !important;
+        background-color: #3b2417 !important;
+    }
     .listaPedidos,
     .listaProdutosLoja {
         grid-template-columns: repeat(2, 1fr);
