@@ -26,8 +26,8 @@ async function takeAnswer() {
             else if(data.tipo_usuario==='Comprador'){
                 window.location.href='indexComprador.html';
             }
-            else if(data.tipo_usuario==='Entregador'){
-                window.location.href='indexEntregador.html'
+            else if(data.tipo_usuario==='Admin'){
+                window.location.href='indexAdministrador.html';
             }
         }
         
