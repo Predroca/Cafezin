@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="CSS/index.css">
 
     <div vw class="enabled"> <div vw-access-button class="active"></div> <div vw-plugin-wrapper> <div class="vw-plugin-top-wrapper"></div> </div> </div> <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script> <script> new window.VLibras.Widget('https://vlibras.gov.br/app'); </script>
-    <link rel="icon" type="image/svg+xml" href="icones/cafezin-icone.svg">
+
 </head>
 <body id="topo">
     <a href="#topo" class="paraTopoSeta bttnAnimation" aria-label="Voltar ao topo">
@@ -33,10 +33,7 @@
     <main>
 
         <section class="imageSection">
-            <picture class="imageSectionPicture">
-                <source media="(max-width: 700px)" srcset="img/index/index-responsivo.jpe">
-                <img src="img/index/indexImage.png" alt="">
-            </picture>
+            <img src="img/index/indexImage.png" alt="">
             <div class="imageSectionText">
                 <div class="tituloBanner">Da cafeteria direto para sua casa</div>
                 <p class="subtituloBanner">Tudo por meio do melhor delivery de cafeterias</p>
@@ -87,7 +84,7 @@
                 </p>
 
                 <div class="cafeteriaBotao2 bttnAnimation">
-                    <a href="login.html" >Ver produtos</a>
+                    <a href="verProdutos.html">Ver produtos</a>
                 </div>
 
             </div>
@@ -133,56 +130,56 @@
 
         <div class="carouselContainer">
             <div class="categoriasContainerIcons">
-                <div class="categoriaIcons">
+                <a class="categoriaIcons" href="verProdutos.html?categoria=Doces">
                     <span class="iconeCategoria corDoce"><img src="icones/iconesLanches/Bolo.svg" alt=""></span>
                     <p>Doces</p>
-                </div>
-                <div class="categoriaIcons">
+                </a>
+                <a class="categoriaIcons" href="verProdutos.html?categoria=Caf%C3%A9s">
                     <span class="iconeCategoria corCafe"><img src="icones/iconesLanches/Cafe.svg" alt=""></span>
                     <p>Cafés</p>
-                </div>
-                <div class="categoriaIcons">
+                </a>
+                <a class="categoriaIcons" href="verProdutos.html?categoria=Bebidas">
                     <span class="iconeCategoria corBebida"><img src="icones/iconesLanches/Copo.svg" alt=""></span>
                     <p>Bebidas</p>
-                </div>
-                <div class="categoriaIcons">
+                </a>
+                <a class="categoriaIcons" href="verProdutos.html?categoria=Lanches%20da%20Tarde">
                     <span class="iconeCategoria corTarde"><img src="icones/iconesLanches/Cupcake.svg" alt=""></span>
                     <p>Lanches da Tarde</p>
-                </div>
-                <div class="categoriaIcons">
+                </a>
+                <a class="categoriaIcons" href="verProdutos.html?categoria=Lanches%20da%20Manh%C3%A3">
                     <span class="iconeCategoria corManha"><img src="icones/iconesLanches/Pão.svg" alt=""></span>
                     <p>Lanches da Manhã</p>
-                </div>
-                <div class="categoriaIcons">
+                </a>
+                <a class="categoriaIcons" href="verProdutos.html">
                     <span class="iconeCategoria corMais"><img src="icones/iconesLanches/Polilinhas.svg" alt=""></span>
                     <p>e Mais</p>
-                </div>
+                </a>
             </div>
             <div aria-hidden class="categoriasContainerIcons">
-                <div class="categoriaIcons">
+                <a class="categoriaIcons" href="verProdutos.html?categoria=Doces" tabindex="-1">
                     <span class="iconeCategoria corDoce"><img src="icones/iconesLanches/Bolo.svg" alt=""></span>
                     <p>Doces</p>
-                </div>
-                <div class="categoriaIcons">
+                </a>
+                <a class="categoriaIcons" href="verProdutos.html?categoria=Caf%C3%A9s" tabindex="-1">
                     <span class="iconeCategoria corCafe"><img src="icones/iconesLanches/Cafe.svg" alt=""></span>
                     <p>Cafés</p>
-                </div>
-                <div class="categoriaIcons">
+                </a>
+                <a class="categoriaIcons" href="verProdutos.html?categoria=Bebidas" tabindex="-1">
                     <span class="iconeCategoria corBebida"><img src="icones/iconesLanches/Copo.svg" alt=""></span>
                     <p>Bebidas</p>
-                </div>
-                <div class="categoriaIcons">
+                </a>
+                <a class="categoriaIcons" href="verProdutos.html?categoria=Lanches%20da%20Tarde" tabindex="-1">
                     <span class="iconeCategoria corTarde"><img src="icones/iconesLanches/Cupcake.svg" alt=""></span>
                     <p>Lanches da Tarde</p>
-                </div>
-                <div class="categoriaIcons">
+                </a>
+                <a class="categoriaIcons" href="verProdutos.html?categoria=Lanches%20da%20Manh%C3%A3" tabindex="-1">
                     <span class="iconeCategoria corManha"><img src="icones/iconesLanches/Pão.svg" alt=""></span>
                     <p>Lanches da Manhã</p>
-                </div>
-                <div class="categoriaIcons">
+                </a>
+                <a class="categoriaIcons" href="verProdutos.html" tabindex="-1">
                     <span class="iconeCategoria corMais"><img src="icones/iconesLanches/Polilinhas.svg" alt=""></span>
                     <p>e Mais</p>
-                </div>
+                </a>
             </div>
 
         </div>
@@ -234,11 +231,6 @@
             <p>© 2026 Cafézin. Todos os direitos reservados.</p>
         </div>
     </footer>
+    <script src="JavaScript/verProdutos.js"></script>
 </body>
 </html>
-
-
-
-
-
-

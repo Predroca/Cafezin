@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="CSS/main.css">
   <link rel="stylesheet" href="CSS/indexComp.css">
   <link rel="stylesheet" href="CSS/visualizacaoLoja.css">
-    <link rel="icon" type="image/svg+xml" href="icones/cafezin-icone.svg">
 </head>
 
 <body id="topo">
@@ -24,34 +23,26 @@
   <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
 
   <header class="navComprador">
-        <div class="container navCompradorConteudo">
-            <a class="logoComprador" href="#topo" aria-label="Cafézin - página inicial">Cafézin</a>
-
-<form id="formBusca" class="buscaCabecalho" role="search" action="pesquisa.html" method="get">
+    <div class="container navCompradorConteudo">
+      <a class="logoComprador" href="indexComprador.html" aria-label="Cafézin - página inicial">Cafézin</a>
+      <form id="formBusca" class="buscaCabecalho" role="search" action="pesquisa.html" method="get">
         <label class="visualmenteOculto" for="busca">Buscar lojas ou produtos</label>
         <i class="bi bi-search" aria-hidden="true"></i>
         <input id="busca" name="q" type="search" placeholder="Busque por um café, um bolo ou uma cafeteria!">
         <button type="submit" aria-label="Pesquisar"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
       </form>
-
-            <nav class="navLinks" aria-label="Navegação principal">
-                <a class="ativo" href="#inicio">Início</a>
-                <a href="#cafeterias">Cafeterias</a>
-                <a href="#produtos">Produtos</a>
-                <a href="perfilComprador.html#painel-pedidos">Pedidos</a>
-            </nav>
-
-            <div class="navAcoes">
-                <a class="sacola" href="sacola.html" aria-label="Sacola com três itens">
-                    <i class="bi bi-bag" aria-hidden="true"></i>
-                    <span>3</span>
-                </a>
-                <a class="perfil" href="PerfilComprador.html" aria-label="Abrir perfil">
-                    <i class="bi bi-person-circle" aria-hidden="true"></i>
-                </a>
-            </div>
-        </div>
-    </header>
+      <nav class="navLinks" aria-label="Navegação principal">
+        <a href="indexComprador.html#inicio">Início</a>
+        <a class="ativo" href="indexComprador.html#cafeterias">Cafeterias</a>
+        <a href="indexComprador.html#produtos">Produtos</a>
+        <a href="indexComprador.html#pedidos">Pedidos</a>
+      </nav>
+      <div class="navAcoes">
+        <a class="sacola" href="Sacola.html" aria-label="Abrir sacola"><i class="bi bi-bag" aria-hidden="true"></i><span>0</span></a>
+        <a class="perfil" href="PerfilComprador.html" aria-label="Abrir perfil"><i class="bi bi-person-circle" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </header>
 
   <main class="paginaLoja">
     <div class="container">
@@ -135,12 +126,7 @@
 
   <script src="JavaScript/Comprador/adicionarSacola.js"></script>
   <script src="JavaScript/Comprador/visualizacaoLoja.js"></script>
-      <script src="JavaScript/Comprador/avatarHeader.js"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="JavaScript/Comprador/avatarHeader.js"></script>
 </body>
 
 </html>
-
-
-
-
