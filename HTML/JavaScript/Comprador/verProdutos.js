@@ -1,4 +1,3 @@
-
 /* ==========================================================
    verProdutos.js  (JavaScript/verProdutos.js)
 
@@ -260,6 +259,30 @@
     });
   }
 
+  // ?categoria=Doces (vindo do carrossel da página inicial): marca o chip correspondente.
+  // Compara pelo nome, sem acento e sem diferenciar maiúsculas; se não achar, abre sem filtro.
+  function selecionarCategoriaDaUrl(nomeCategoria) {
+    const alvo = normalizar(nomeCategoria);
+    if (!alvo) return;
+
+    let indice = estado.categorias.findIndex((c) => normalizar(c.nome) === alvo);
+    if (indice === -1) {
+      indice = estado.categorias.findIndex((c) => {
+        const nome = normalizar(c.nome);
+        return nome.startsWith(alvo) || alvo.startsWith(nome);
+      });
+    }
+    if (indice === -1) return;
+
+    estado.categoriasSelecionadas.add(estado.categorias[indice].cod_categoria);
+
+    const botao = chips.children[indice];
+    if (botao) {
+      botao.classList.add("selecionado");
+      botao.setAttribute("aria-pressed", "true");
+    }
+  }
+
   function configurarControles() {
     let espera;
     campoBusca.addEventListener("input", () => {
@@ -313,6 +336,7 @@
     }
 
     criarChips();
+    selecionarCategoriaDaUrl(new URLSearchParams(window.location.search).get("categoria"));
     renderizar();
   }
 

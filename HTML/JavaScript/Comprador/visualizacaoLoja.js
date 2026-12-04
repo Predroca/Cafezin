@@ -286,10 +286,16 @@
   function itemAvaliacao(a) {
     const n = Number(a.nota) || 0;
     const nome = a.nome_comprador || a.comprador || a.nome || "Comprador";
+    // foto do comprador (se a API enviar); senão, o ícone padrão
+    const fotoComprador = urlImagem(a.foto_url);
+    const avatar = fotoComprador
+      ? '<img class="avaliacaoFoto" src="' + escapar(fotoComprador) + '" alt="" loading="lazy" ' +
+        "onerror=\"this.outerHTML='<i class=&quot;bi bi-person-circle&quot; aria-hidden=&quot;true&quot;></i>'\">"
+      : '<i class="bi bi-person-circle" aria-hidden="true"></i>';
     return (
       '<article class="avaliacaoItemLoja">' +
         '<div class="avaliacaoTopoLoja">' +
-          '<i class="bi bi-person-circle" aria-hidden="true"></i>' +
+          avatar +
           "<div><h3>" + escapar(nome) + "</h3><small>" + escapar(formatarData(a.data || a.data_avaliacao)) + "</small></div>" +
           '<span class="estrelasLoja" aria-label="' + n + ' de 5 estrelas">' + estrelasHtml(n) + "</span>" +
         "</div>" +
