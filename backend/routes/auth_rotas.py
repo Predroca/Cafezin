@@ -17,6 +17,15 @@ auth_bp = Blueprint('auth', __name__)
 
 CORS(auth_bp)
 
+def gerar_token(usuario):
+    return create_access_token(
+        identity=str(usuario.cod_usuario),
+        additional_claims={
+            'tipo_usuario': usuario.tipo_usuario,
+            'nome': usuario.nome
+        }
+    )
+
 @auth_bp.route('/register/comprador', methods=['POST'])
 def registrar_comprador():
     dados = request.get_json()
@@ -48,7 +57,8 @@ def registrar_comprador():
     db.session.add(comprador)
     db.session.commit()
 
-    return {"menssage" : "usuario criado", "usuario" : novo_usuario.nome}, 201
+    token = gerar_token(novo_usuario)
+    return {"mensagem": "usuario criado", "usuario": novo_usuario.nome, "token": token}, 201
 
 
 @auth_bp.route('/register/loja', methods=['POST'])
@@ -96,7 +106,9 @@ def registrar_loja():
     db.session.add(loja)
     db.session.commit()
 
-    return {"menssage" : "loja criada", "usuario" : novo_usuario.nome}, 201
+    token = gerar_token(novo_usuario)
+    return {"mensagem": "loja criada", "usuario": novo_usuario.nome, "token": token}, 201
+
 
 
 @auth_bp.route('/register/entregador', methods=['POST'])
@@ -153,14 +165,7 @@ def login():
     if not usuario or not check_password_hash(usuario.senha, dados['senha']):
         return jsonify({'erro': 'Email ou senha inválidos'}), 401
 
-    token = create_access_token(
-        identity=str(usuario.cod_usuario),
-        additional_claims={
-            'tipo_usuario': usuario.tipo_usuario,
-            'nome': usuario.nome
-        }
-    )
-
+    token = gerar_token(usuario)
     return jsonify({'token': token}), 200
 
 @auth_bp.route('/esqueci-senha', methods=['POST'])
