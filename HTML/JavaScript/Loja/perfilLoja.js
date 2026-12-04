@@ -421,7 +421,7 @@
 
         formulario.addEventListener("submit", async function (evento) {
             evento.preventDefault();
-            erro.textContent = "";
+            
 
             const valores = {};
             formulario.querySelectorAll("[name]").forEach(function (campo) {
