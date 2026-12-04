@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -12,6 +12,7 @@
 <script src="JavaScript/Comprador/sacolaDados.js"></script>
 <script src="JavaScript/Comprador/adicionarSacola.js"></script>
     <div vw class="enabled"> <div vw-access-button class="active"></div> <div vw-plugin-wrapper> <div class="vw-plugin-top-wrapper"></div> </div> </div> <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script> <script> new window.VLibras.Widget('https://vlibras.gov.br/app'); </script>
+    <link rel="icon" type="image/svg+xml" href="icones/cafezin-icone.svg">
 </head>
 <body id="topo">
 
@@ -22,6 +23,7 @@
             <nav class="navLinks" aria-label="Navegação do painel">
                 <a class="ativo" href="#painel">Inicio</a>
                 <a href="gestorPedidos.html">Pedidos</a>
+                <a href="historicoPedidos.html">Histórico de Pedidos</a>
 
                 <a href="perfilLoja.html">Minha loja</a>
             </nav>
@@ -67,11 +69,24 @@
         <!-- =========================================
              DASHBOARD
              ========================================= -->
-
-        <section class="secaoDashboard" aria-label="Resumo da loja">
+  <section
+            class="secaoDashboard"
+            id="dashboard"
+            aria-labelledby="titulo-dashboard"
+        >
             <div class="container">
-                <div class="dashGrid">
-                    <article class="dashCard">
+
+                <!-- Painel único: cabeçalho + 4 indicadores num só bloco -->
+                <div class="dashPainel">
+
+                    <div class="cabecalhoSecao">
+                        <h2 id="titulo-dashboard">Resumo da loja</h2>
+                        <p>Veja como sua loja está indo hoje.</p>
+                    </div>
+
+                    <div class="dashGrid">
+
+                        <article class="dashCard">
                             <div class="dashIcone">
                                 <i class="bi bi-receipt" aria-hidden="true"></i>
                             </div>
@@ -110,7 +125,10 @@
                                 <strong class="dashValor"></strong>
                             </div>
                         </article>
+
+                    </div>
                 </div>
+
             </div>
         </section>
 
@@ -425,3 +443,7 @@
     
 </body>
 </html>
+
+
+
+

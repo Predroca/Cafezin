@@ -1,4 +1,44 @@
 document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.carouselCategorias').forEach((wrapper) => {
+        const lista = wrapper.querySelector('.listaCategorias');
+        const esquerda = wrapper.querySelector('.setaCategoriasEsquerda');
+        const direita = wrapper.querySelector('.setaCategoriasDireita');
+
+        if (!lista || !esquerda || !direita) return;
+
+        const atualizarControles = () => {
+            const margem = 2;
+            const maxScroll = Math.max(0, lista.scrollWidth - lista.clientWidth);
+            const podeVoltar = lista.scrollLeft > margem;
+            const podeAvancar = lista.scrollLeft < maxScroll - margem;
+
+            wrapper.classList.toggle('temCategoriasEsquerda', podeVoltar);
+            wrapper.classList.toggle('temCategoriasDireita', podeAvancar);
+            esquerda.hidden = !podeVoltar;
+            direita.hidden = !podeAvancar;
+        };
+
+        const rolar = (direcao) => {
+            const passo = Math.max(lista.clientWidth * 0.75, 180);
+            const comportamento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 'auto'
+                : 'smooth';
+
+            lista.scrollBy({ left: direcao * passo, behavior: comportamento });
+        };
+
+        esquerda.addEventListener('click', () => rolar(-1));
+        direita.addEventListener('click', () => rolar(1));
+        lista.addEventListener('scroll', atualizarControles, { passive: true });
+        window.addEventListener('resize', atualizarControles);
+        window.addEventListener('load', atualizarControles);
+
+        atualizarControles();
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(atualizarControles).observe(lista);
+        }
+    });
+
     document.querySelectorAll('.listaLojasWraper').forEach((wrapper) => {
         const lista = wrapper.querySelector('.listaLojasOut');
         const esquerda = wrapper.querySelector('.setaLojasEsquerda');

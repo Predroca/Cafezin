@@ -1,0 +1,23 @@
+﻿/* Fundo compartilhado das telas de autenticação e cadastro */
+.bodyLogin,
+.bodyCadastro {
+    display: block !important;
+    background-image: url("../img/telaLogin/credenciamento.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+}
+
+.bodyLogin::after,
+.bodyCadastro::after {
+    background: linear-gradient(200deg, rgba(38, 17, 12, .05) 30%, rgba(38, 17, 12, .65) 100%);
+}
+
+@media (max-width: 700px) {
+    .bodyLogin,
+    .bodyCadastro {
+        background-image: url("../img/telaLogin/credenciamento-responsivo.jpe");
+        background-position: center center;
+        background-size: cover;
+    }
+}

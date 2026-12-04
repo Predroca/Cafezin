@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="CSS/sacola.css">
     <link rel="stylesheet" href="CSS/pagamento.css">
     <link rel="stylesheet" href="CSS/perfilComprador.css">
+    <link rel="icon" type="image/svg+xml" href="icones/cafezin-icone.svg">
 </head>
 <body id="topo">
     <!--
@@ -17,7 +18,8 @@
         Os ids do resumo são os mesmos da sacola.html:
         #contadorSacola, #resumoQuantidadeProdutos, #resumoSubtotal, #resumoFrete, #resumoTotal
         Os produtos (.itemSacola e .itemPedido) são criados pelo pagamento.js a partir dos produtos
-        marcados na sacola (sacolaDados.js).
+        marcados na sacola (localStorage["cafezinSacola"]).
+        Ao finalizar: token em localStorage["token"], GET /enderecos e um POST /pedidos por produto.
         input[name="formaPagamento"] ... valor escolhido: PIX, Boleto, Cartão, Dinheiro ou Transferência
         Campos do cartão: numeroCartao, nomeCartao, validadeCartao, codigoCartao
         Campo do dinheiro: troco
@@ -231,11 +233,13 @@
     </footer>
 
     <div vw class="enabled"> <div vw-access-button class="active"></div> <div vw-plugin-wrapper> <div class="vw-plugin-top-wrapper"></div> </div> </div> <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script> <script> new window.VLibras.Widget('https://vlibras.gov.br/app'); </script>
-
+<script src="JavaScript/Comprador/cabecalhoEtapas.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="JavaScript/Comprador/sacolaDados.js"></script>
     <script src="JavaScript/Comprador/pagamentoItens.js"></script>
-    <script src="JavaScript/Comprador/cabecalhoEtapas.js"></script>
+    <script src="JavaScript/Comprador/avatarHeader.js"></script>
     <script src="JavaScript/Comprador/pagamento.js"></script>
 </body>
 </html>
+
+
+

@@ -196,7 +196,7 @@ function criarItemPagamento(item) {
 
     const imagem = item.foto_url
         ? `<img class="imagemItemSacola"
-                src="${escaparHTML(item.foto_url)}"
+                src="http://localhost:5000/${escaparHTML(item.foto_url)}"
                 alt="${escaparHTML(nome)}">`
         : `<div class="imagemItemSacola semImagem" aria-hidden="true">
                 <i class="bi bi-image"></i>

@@ -116,11 +116,7 @@ function criarCardLoja(loja) {
 
             </article>
 
-            <a class="linkSecao" href="#">
-                Ver tudo
-                <i class="bi bi-chevron-right"></i>
-            </a>
-
+            
         </div>
 
         <div class="listaProdutos listaProdutosLoja">

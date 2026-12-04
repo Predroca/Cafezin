@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
@@ -11,19 +11,19 @@
   <link rel="stylesheet" href="CSS/indexLoja.css">
   <link rel="stylesheet" href="CSS/indexEntregador.css">
   <link rel="stylesheet" href="CSS/gestorPedidos.css">
-
+    <link rel="icon" type="image/svg+xml" href="icones/cafezin-icone.svg">
 </head>
 
 <body id="topo">
   <header class="navLoja">
     <div class="container navLojaConteudo">
       <a class="logoLoja" href="indexLoja.html#topo">Cafézin <span>Loja</span></a>
-      <nav class="navLinks" aria-label="Navegação do painel">
-        <a href="indexLoja.html#painel">Inicio</a>
-        <a class="ativo" aria-current="page" href="gestorPedidos.html">Pedidos</a>
-        <a href="perfilLoja.html">Minha Loja</a>
-
-      </nav>
+        <nav class="navLinks" aria-label="Navegação do painel">
+                <a class="ativo" href="#painel">Inicio</a>
+                <a href="gestorPedidos.html">Pedidos</a>
+                <a href="historicoPedidos.html">Histórico de Pedidos</a>
+                <a href="perfilLoja.html">Minha loja</a>
+            </nav>
       <div class="navAcoes">
         <a class="notificacao" href="#pedidosLoja" aria-label="Ver pedidos"><i class="bi bi-bell"></i><span
             id="contadorNotificacao">0</span></a>
@@ -93,45 +93,8 @@
 
         </div>
         <div class="listaEntregas">
-          <article class="entrega aguardando" data-pedido-id="4816" data-entrega-status="Aguardando">
-            <div class="entregaCabecalho"><span class="statusBadge aguardando">Aguardando retirada</span><time>Há 4
-                min</time></div>
-            <div class="entregaInfo">
-              <h3>Pedido de Ana Caroline</h3>
-              <div class="entregaDado lojaEntrega"><i class="bi bi-truck"></i>
-                <div><span class="dadoTitulo">Entregador(a): </span><strong>José Silva</strong></div>
-              </div>
-              <div class="entregaDado produtosEntrega"><i class="bi bi-bag"></i>
-                <div><span class="dadoTitulo">Produtos:</span>
-                  <p><strong>3x Pão de queijo artesanal</strong></p>
-                </div>
-              </div>
-              <div class="entregaDado enderecoEntrega"><i class="bi bi-geo-alt"></i>
-                <div><span class="dadoTitulo">Entrega: </span><strong>Av. Afonso Pena, 1250</strong></div>
-              </div>
-            </div>
-            <div class="entregaRodape"><strong>R$ 43,50</strong><span class="avisoSomenteLeitura">Aguardando
-                entregador</span></div>
-          </article>
-          <article class="entrega entregue" data-pedido-id="4808" data-entrega-status="Em rota">
-            <div class="entregaCabecalho"><span class="statusBadge entregue">Em rota</span><time>Há 12 min</time></div>
-            <div class="entregaInfo">
-              <h3>Pedido de Júlia Martins</h3>
-              <div class="entregaDado lojaEntrega"><i class="bi bi-truck"></i>
-                <div><span class="dadoTitulo">Entregador(a): </span><strong>Maria Castro</strong></div>
-              </div>
-              <div class="entregaDado produtosEntrega"><i class="bi bi-bag"></i>
-                <div><span class="dadoTitulo">Produtos:</span>
-                  <p><strong>1x Bolo de cenoura, 1x Cappuccino</strong></p>
-                </div>
-              </div>
-              <div class="entregaDado enderecoEntrega"><i class="bi bi-geo-alt"></i>
-                <div><span class="dadoTitulo">Entrega: </span><strong>Rua Goiás, 438</strong></div>
-              </div>
-            </div>
-            <div class="entregaRodape"><strong>R$ 32,20</strong><span class="avisoSomenteLeitura"> Em entrega</span>
-            </div>
-          </article>
+         
+        
         </div>
       </div>
     </section>
@@ -249,3 +212,7 @@
 </body>
 
 </html>
+
+
+
+

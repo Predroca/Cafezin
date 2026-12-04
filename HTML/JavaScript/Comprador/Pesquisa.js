@@ -159,7 +159,37 @@
     });
 
     estado.lojas = todasLojas.filter((l) => contem(l.nome));
-    estado.produtos = (dadosProdutos.produtos || []).filter((p) => comeca(p.nome));
+    estado.produtos = await associarLojas(
+      (dadosProdutos.produtos || []).filter((p) => comeca(p.nome)),
+      todasLojas
+    );
+  }
+
+  // A rota GET /produtos NÃO devolve "cod_loja" (só o nome da loja em "loja").
+  // Sem o código, todos os produtos caíam num único grupo "undefined" e os cards
+  // ficavam sem data-cod-loja (sem favoritar e sem abrir a loja). Como não podemos
+  // mexer no backend, descobrimos o cod_loja cruzando o nome com a lista de /lojas.
+  // Se duas lojas tiverem o mesmo nome, o cardápio de cada uma desempata.
+  async function associarLojas(produtos, lojas) {
+    const lojasPorNome = new Map();
+    lojas.forEach((l) => {
+      const chave = normalizar(l.nome);
+      if (!lojasPorNome.has(chave)) lojasPorNome.set(chave, []);
+      lojasPorNome.get(chave).push(l);
+    });
+
+    return Promise.all(produtos.map(async (p) => {
+      if (p.cod_loja !== undefined && p.cod_loja !== null) return p; // backend já mandou
+      const candidatas = lojasPorNome.get(normalizar(p.loja)) || [];
+      if (candidatas.length === 1) return { ...p, cod_loja: candidatas[0].cod_loja };
+      for (const l of candidatas) {
+        const cardapio = await cardapioDaLoja(l.cod_loja);
+        if (cardapio && (cardapio.produtos || []).some((x) => x.cod_produto === p.cod_produto)) {
+          return { ...p, cod_loja: l.cod_loja };
+        }
+      }
+      return p; // loja não identificada (caso raro)
+    }));
   }
 
   /* ---------------- HTML dos cards ---------------- */
@@ -237,7 +267,7 @@
     return (
       '<div class="lojaBloco">' +
         '<div class="lojaTopo">' +
-          '<article class="lojaCard" data-cod-loja="' + loja.cod_loja + '">' +
+          '<article class="lojaCard lojaCardItens" data-cod-loja="' + loja.cod_loja + '" style="cursor:pointer">' +
             '<div class="logoLoja">' + logoLojaHtml(loja.nome, cardapio && cardapio.foto_url) + "</div>" +
             botaoFavoritarHtml(loja.nome) +
             '<div class="lojaInfo">' +
@@ -372,8 +402,9 @@
     // agrupa por loja (o /produtos já vem ordenado por loja e nome)
     const grupos = new Map();
     produtos.forEach((p) => {
-      if (!grupos.has(p.cod_loja)) grupos.set(p.cod_loja, { loja: { cod_loja: p.cod_loja, nome: p.loja }, produtos: [] });
-      grupos.get(p.cod_loja).produtos.push(p);
+      const chave = p.cod_loja ?? "nome:" + normalizar(p.loja);
+      if (!grupos.has(chave)) grupos.set(chave, { loja: { cod_loja: p.cod_loja, nome: p.loja }, produtos: [] });
+      grupos.get(chave).produtos.push(p);
     });
 
     const lista = Array.from(grupos.values());
@@ -384,6 +415,19 @@
     resultados.innerHTML = lista
       .map((g, i) => blocoLojaComProdutos(g.loja, ordenarProdutos(g.produtos), cardapios[i]))
       .join("");
+  }
+
+  // Clique no card da loja (aba Itens) abre a página da loja.
+  // Ignora o coração (favoritar) e os produtos, que têm seus próprios scripts.
+  function configurarAberturaLojaNosItens() {
+    resultados.addEventListener("click", (evento) => {
+      if (evento.target.closest(".favoritar")) return;
+      const card = evento.target.closest(".lojaCardItens");
+      if (!card) return;
+      const cod = card.dataset.codLoja;
+      if (!cod || cod === "undefined") return;
+      window.location.href = "visualizacaoLoja.html?cod=" + encodeURIComponent(cod);
+    });
   }
 
   function atualizarBotoesLimpar() {
@@ -632,9 +676,12 @@
 
     const campoBusca = document.getElementById("busca");
     if (campoBusca) campoBusca.value = estado.termo;
+    const campoBuscaMobile = document.getElementById("buscaMobile");
+    if (campoBuscaMobile) campoBuscaMobile.value = estado.termo;
 
     configurarAbas();
     configurarFiltros();
+    configurarAberturaLojaNosItens();
 
     try {
       await carregarDados();

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="CSS/main.css">
   <link rel="stylesheet" href="CSS/indexComp.css">
   <link rel="stylesheet" href="CSS/pesquisa.css">
+    <link rel="icon" type="image/svg+xml" href="icones/cafezin-icone.svg">
 </head>
 <body id="topo">
   <div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
@@ -21,7 +22,7 @@
       <form id="formBusca" class="buscaCabecalho" role="search" action="pesquisa.html" method="get">
         <label class="visualmenteOculto" for="busca">Buscar lojas ou produtos</label>
         <i class="bi bi-search" aria-hidden="true"></i>
-        <input id="busca" name="q" type="search" placeholder="Busque por um café, um bolo ou uma cafeteria!">
+        <input id="busca" name="q" type="search" placeholder="Buscar lojas ou produtos">
         <button type="submit" aria-label="Pesquisar"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
       </form>
       <nav class="navLinks" aria-label="Navegação principal">
@@ -39,6 +40,12 @@
 
   <main class="paginaPesquisa">
     <div class="container conteudoPesquisa">
+      <form id="formBuscaMobile" class="buscaCabecalho buscaPesquisaMobile" role="search" action="pesquisa.html" method="get">
+        <label class="visualmenteOculto" for="buscaMobile">Buscar lojas ou produtos</label>
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input id="buscaMobile" name="q" type="search" placeholder="Buscar lojas ou produtos">
+        <button type="submit" aria-label="Pesquisar"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+      </form>
       <h1 class="tituloPesquisa">Buscando por <span id="termoPesquisa"></span></h1>
 
       <div class="abasPesquisa" role="tablist" aria-label="Tipo de resultado">
@@ -108,5 +115,11 @@
     <script src="JavaScript/Comprador/adicionarSacola.js"></script>
     <script src="JavaScript/Comprador/abrirProduto.js"></script>
     <script src="JavaScript/Comprador/Pesquisa.js"></script>
+    <script src="JavaScript/Comprador/abrirLoja.js"></script>
+  <script src="JavaScript/Comprador/avatarHeader.js"></script>
 </body>
 </html>
+
+
+
+

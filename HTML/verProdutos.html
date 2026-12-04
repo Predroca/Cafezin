@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Veja os produtos das cafeterias parceiras do Cafézin.">
+  <title>Cafézin | Produtos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="CSS/main.css">
+  <link rel="stylesheet" href="CSS/indexComp.css">
+  <link rel="stylesheet" href="CSS/verProdutos.css">
+    <link rel="icon" type="image/svg+xml" href="icones/cafezin-icone.svg">
+</head>
+<body id="topo">
+  <div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
+  <main class="paginaVerProdutos">
+    <div class="container conteudoVerProdutos">
+
+      <a class="voltarVerProdutos" href="index.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar</a>
+
+      <h1 class="tituloVerProdutos">Nossos produtos</h1>
+      <p class="avisoVerProdutos">
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+        Para fazer pedidos, <a href="login.html">entre na sua conta</a> ou <a href="cadastrarComprador.html">cadastre-se</a>.
+      </p>
+
+      <form class="buscaVerProdutos" id="formBuscaProdutos" role="search" onsubmit="return false">
+        <label class="visualmenteOculto" for="buscaProdutos">Buscar produtos</label>
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input id="buscaProdutos" type="search" placeholder="Busque por um café, um bolo..." autocomplete="off">
+      </form>
+
+      <div class="filtrosVerProdutos" id="filtrosProdutos" aria-label="Filtros de produtos">
+        <span class="rotuloFiltrosVerProdutos">Categorias:</span>
+        <span id="chipsCategorias" class="chipsCategorias"></span>
+
+        <label class="seletorVerProdutos">
+          <span>Ordenar</span>
+          <select id="ordenarProdutos">
+            <option value="relevancia">Relevância</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="nome">Nome (A–Z)</option>
+          </select>
+        </label>
+
+        <label class="seletorVerProdutos">
+          <span>Preço</span>
+          <select id="faixaPreco">
+            <option value="todas">Qualquer preço</option>
+            <option value="ate10">Até R$ 10</option>
+            <option value="10a20">R$ 10 a R$ 20</option>
+            <option value="acima20">Acima de R$ 20</option>
+          </select>
+        </label>
+
+        <button class="filtroVerProdutos filtroLimparVerProdutos" id="limparFiltrosProdutos" type="button" hidden>Limpar filtros</button>
+      </div>
+
+      <div class="resultadosVerProdutos" id="resultadosProdutos" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script src="JavaScript/Comprador/verProdutos.js"></script>
+</body>
+</html>
+
+
+

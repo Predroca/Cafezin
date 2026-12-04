@@ -39,11 +39,11 @@ Aqui ficam apenas os estilos exclusivos desta tela.
 }
 
 .produtoFoto {
-    min-height: 460px;
+    
+    max-height: 660px;
     border-radius: var(--borda-arredondada-grande);
-    background: linear-gradient(135deg, #efd5c1 0%, #fff6ee 50%, #bd8060 50%, #f0c2a6 100%);
     color: var(--cor-marrom-claro);
-    box-shadow: 0 14px 34px rgba(45, 28, 22, .12);
+    object-fit:contain;
 }
 .produtoFoto i {
     font-size: 3.4rem;
@@ -57,9 +57,9 @@ Aqui ficam apenas os estilos exclusivos desta tela.
 /* Quando entrar a foto real: <img> dentro de .produtoFoto */
 .produtoFoto img {
     width: 100%;
-    height: 100%;
+    max-height: 660px;
     border-radius: inherit;
-    object-fit: cover;
+    
 }
 
 /* Informações */
@@ -126,13 +126,10 @@ Aqui ficam apenas os estilos exclusivos desta tela.
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 11px;
-    border-radius: var(--borda-arredondada-completa);
-    font-size: var(--fonte-muito-pequena);
+    font-size: var(--fonte-pequena);
     font-weight: 700;
 }
 .selo.disponivel {
-    background: #dfead9;
     color: #3c6b32;
 }
 .selo.indisponivel {
@@ -164,7 +161,7 @@ Aqui ficam apenas os estilos exclusivos desta tela.
     align-items: center;
     height: var(--altura-botao);
     border: 1px solid rgba(115, 70, 48, .3);
-    border-radius: var(--borda-arredondada-media);
+    
     background: var(--cor-background);
 }
 .seletorQuantidade button {
@@ -203,7 +200,7 @@ Aqui ficam apenas os estilos exclusivos desta tela.
     height: var(--altura-botao);
     padding: 0 22px;
     border: 0;
-    border-radius: var(--borda-arredondada-media);
+    
     background: var(--cor-laranja-escuro);
     color: var(--cor-texto-claro);
     font-weight: 700;
@@ -212,7 +209,6 @@ Aqui ficam apenas os estilos exclusivos desta tela.
 }
 .botaoSacola:hover {
     background: var(--cor-marrom-medio);
-    transform: translateY(-2px);
 }
 
 .produtoExtras {

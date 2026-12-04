@@ -1,4 +1,5 @@
 
+ 
 body {
     font-family: "Google Sans", sans-serif;
     color: var(--cor-texto);
@@ -457,4 +458,62 @@ body.modalAberto {
     outline: 2px solid var(--cor-laranja-escuro);
     outline-offset: 3px;
 }
+ 
+ 
+/* 4º pedido da coluna esmaecido (fade) + seta para o histórico */
+.previaMais {
+    max-height: 96px;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+}
+ 
+.previaMais .pedido {
+    margin: 0;
+}
+ 
+.listaPedidosColuna .previaMais + .setaHistorico {
+    margin-top: -6px;
+}
+ 
+a.setaHistorico {
+    text-decoration: none;
+}
+ 
+ 
+/* Página: histórico de pedidos */
+.listaHistorico {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 18px;
+}
+ 
+.listaHistorico .pedido {
+    width: 100%;
+    margin: 0;
+}
+ 
+.historicoLinha {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+ 
+.historicoLinha h3 {
+    margin: 0;
+}
+ 
+.statusHistorico {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+ 
+.statusHistorico.statusPendente { background: rgba(225, 167, 104, .22); color: #8a5a1f; }
+.statusHistorico.statusPreparo  { background: rgba(184, 116, 79, .18);  color: var(--cor-laranja-escuro); }
+.statusHistorico.statusPronto   { background: rgba(111, 174, 122, .16); color: #3d7048; }
+.statusHistorico.statusFinalizado { background: rgba(75, 54, 42, .10);  color: var(--cor-marrom-escuro-2); }
+.statusHistorico.statusCancelado  { background: rgba(176, 58, 46, .12); color: #9b2f24; }
  

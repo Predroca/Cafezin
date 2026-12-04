@@ -9,6 +9,7 @@
  *   DELETE /enderecos/<cod_endereco>               remover endereço
  *   GET    /favoritas                              lojas favoritas
  *   DELETE /favoritas/<cod_loja>                   remover favorita
+ *   POST   /perfil/foto                            enviar foto de perfil (multipart, campo "foto")
  *   GET    /comprador/pedidos                      pedidos (com "avaliacoes" e "tem_entrega")
  *   POST   /pedidos/<cod_pedido>/avaliar/loja        avaliar a loja
  *   POST   /pedidos/<cod_pedido>/avaliar/produto     avaliar um produto do pedido
@@ -33,8 +34,13 @@
     // do formulário ficam guardados só neste navegador, ligados ao cod_endereco.
     const ENDERECOS_META_KEY = "cafezinEnderecosMeta";
 
+    // mesmas regras do backend (upload_bp.py)
+    const FOTO_EXTENSOES = ["png", "jpg", "jpeg", "webp"];
+    const FOTO_TAMANHO_MAX = 5 * 1024 * 1024; // 5 MB
+
     const ROTAS = {
         perfil: "/comprador/perfil",
+        foto: "/perfil/foto",
         pedidos: "/comprador/pedidos",
         favoritas: "/favoritas",
         enderecos: "/enderecos",
@@ -71,7 +77,10 @@
 
         const configuracao = { method: metodo, headers };
 
-        if (dados !== null) {
+        if (dados instanceof FormData) {
+            // upload: o navegador define o Content-Type (com o boundary) sozinho
+            configuracao.body = dados;
+        } else if (dados !== null) {
             headers["Content-Type"] = "application/json";
             configuracao.body = JSON.stringify(dados);
         }
@@ -153,6 +162,16 @@
         if (Number.isNaN(valor.getTime())) return data;
 
         return valor.toLocaleString("pt-BR");
+    }
+
+    // "/uploads/usuarios/x.jpg" (caminho devolvido pela API) -> URL completa no backend
+    function urlImagem(caminho) {
+
+        if (!caminho) return null;
+
+        if (/^(https?:)?\/\//i.test(caminho) || caminho.startsWith("blob:")) return caminho;
+
+        return API_BASE + (caminho.startsWith("/") ? "" : "/") + caminho;
     }
 
     function formatarMoeda(valor) {
@@ -275,20 +294,118 @@
 
         // avatar: foto, se existir; senão a inicial do nome
 
-        const avatar = $("#avatar");
+        mostrarAvatar(dados.foto_url, nome);
 
-        if (avatar) {
-            if (dados.foto_url) {
-                const imagem = document.createElement("img");
-                imagem.src = dados.foto_url;
-                imagem.alt = "";
-                avatar.replaceChildren(imagem);
-            } else {
-                avatar.textContent = nome.charAt(0).toUpperCase();
-            }
-        }
+        // mantém o círculo do cabeçalho em sincronia
+        window.CafezinAvatar?.atualizar(dados.foto_url || null);
 
         if (dados.resumo) atualizarResumo(dados.resumo);
+    }
+
+    function mostrarAvatar(fotoUrl, nome) {
+
+        const avatar = $("#avatar");
+
+        if (!avatar) return;
+
+        const inicial = (nome || "Comprador").charAt(0).toUpperCase();
+        const url = urlImagem(fotoUrl);
+
+        if (!url) {
+            avatar.replaceChildren();
+            avatar.textContent = inicial;
+            return;
+        }
+
+        const imagem = document.createElement("img");
+        imagem.alt = "";
+        imagem.src = url;
+
+        // se o arquivo não carregar, volta para a inicial
+        imagem.addEventListener("error", () => {
+            avatar.replaceChildren();
+            avatar.textContent = inicial;
+        });
+
+        avatar.replaceChildren(imagem);
+    }
+
+
+    // ==========================================
+    // FOTO DE PERFIL (POST /perfil/foto)
+    // ==========================================
+
+    function configurarFotoPerfil() {
+
+        const input = $("#avatarArquivo");
+
+        if (!input) return;
+
+        input.addEventListener("change", async () => {
+
+            const arquivo = input.files && input.files[0];
+
+            if (!arquivo) return;
+
+            const extensao = arquivo.name.includes(".")
+                ? arquivo.name.split(".").pop().toLowerCase()
+                : "";
+
+            if (!FOTO_EXTENSOES.includes(extensao)) {
+                mostrarAviso("Formato inválido. Use PNG, JPG, JPEG ou WEBP.");
+                input.value = "";
+                return;
+            }
+
+            if (arquivo.size > FOTO_TAMANHO_MAX) {
+                mostrarAviso("A imagem é muito grande (máximo 5 MB).");
+                input.value = "";
+                return;
+            }
+
+            const nome = perfilAtual?.nome || "Comprador";
+
+            // prévia imediata enquanto o upload acontece
+            const previa = URL.createObjectURL(arquivo);
+            mostrarAvatar(previa, nome);
+
+            const avatarArea = $(".avatarArea");
+            avatarArea?.classList.add("enviando");
+            input.disabled = true;
+
+            try {
+
+                const formulario = new FormData();
+                formulario.append("foto", arquivo); // o backend lê o campo "foto"
+
+                const resposta = await requisicao(ROTAS.foto, "POST", formulario);
+
+                if (perfilAtual) perfilAtual.foto_url = resposta.foto_url;
+
+                mostrarAvatar(resposta.foto_url, nome);
+
+                // atualiza o círculo do cabeçalho (e o cache usado pelas outras páginas)
+                window.CafezinAvatar?.atualizar(resposta.foto_url);
+
+                mostrarAviso("Foto de perfil atualizada!");
+
+            } catch (erro) {
+
+                console.error("Erro ao enviar foto:", erro);
+
+                // volta para a foto anterior
+                mostrarAvatar(perfilAtual?.foto_url, nome);
+
+                mostrarAviso(`Não foi possível trocar a foto: ${erro.message}`);
+
+            } finally {
+
+                URL.revokeObjectURL(previa);
+                input.value = "";
+                input.disabled = false;
+                avatarArea?.classList.remove("enviando");
+            }
+        });
     }
 
     function configurarIdentificacao() {
@@ -1246,6 +1363,7 @@ function montarAlvos(pedido) {
         }
 
         configurarIdentificacao();
+        configurarFotoPerfil();
         configurarAvaliacao();
         configurarAbas();
         configurarLogout();

@@ -85,6 +85,9 @@ button, input {
 .buscaCabecalho button:hover {
     background: var(--cor-laranja-escuro);
 }
+.buscaCabecalhoMobile {
+    display: none;
+}
 .navLinks {
     display: flex;
     gap: var(--espacamento-grande);
@@ -136,8 +139,30 @@ button, input {
 .sacola:hover, .perfil:hover {
     color: var(--cor-laranja-claro);
 }
+/* Foto do comprador no lugar do ícone (avatarHeader.js) */
+.perfil.perfilComFoto {
+    display: inline-flex;
+    align-items: center;
+}
+.perfil .perfilFoto {
+    display: block;
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--cor-background-bege);
+    border-radius: 50%;
+    object-fit: cover;
+    transition: border-color var(--transicao-rapida);
+}
+.perfil:hover .perfilFoto,
+.perfil.perfilAtivo .perfilFoto {
+    border-color: var(--cor-laranja-claro);
+}
 /* Hero */
 .heroComprador {
+    background-image: url('img/indexComprador/CompradorBanner.svg'); 
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: right;
     color: var(--cor-texto-claro);
 }
 .heroConteudo {
@@ -148,6 +173,7 @@ button, input {
     gap: 50px;
     justify-content: center;
     align-items: center;
+    
 }
 .heroTexto {
     align-items: center;
@@ -257,64 +283,76 @@ button, input {
 .linkSecao i {
     margin-left: 4px;
 }
-.Categorias {
-    padding: 25px 0px;
-    border-radius: 24px;
-    background: #fdf3ee;
-}
+/* Categorias */
 .listaCategorias {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 60px;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    justify-items: center;
+    gap: clamp(10px, 1.6vw, 24px);
+    width: 100%;
+    margin: 0 auto;
+    padding: clamp(18px, 2.4vw, 30px) clamp(12px, 3vw, 110px);
+    border-radius: 28px;
+    background: #fcf1ed;
 }
 .categoria {
-    flex: 0 0 auto;
-    width: 102px;
-    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 7px;
-    padding: 12px 4px 10px;
-    border: 2px solid #c8864f;
-    border-radius: 20px;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 108px;
+    aspect-ratio: 1 / 1.02;
+    padding: 12px 6px 10px;
+    border: 2px solid var(--cor-laranja, #c98a5b);
+    border-radius: 22px;
     background: #fff;
-    color: var(--cor-marrom-escuro-2);
+    color: var(--cor-marrom-escuro-2, #3b2417);
+    font-size: var(--fonte-pequena);
     text-align: center;
-    transition: transform .2s, box-shadow .2s;
+    transition: transform .2s ease, box-shadow .2s ease;
 }
-.categoria:hover {box-shadow: 0 4px 10px rgba(154, 74, 31, .15); }
-.categoria b { font-family: "Google Sans", sans-serif; font-size: .835rem; font-weight: 500; white-space: nowrap; }
+.categoria:hover,
+.categoria:focus-visible {
+    transform: translateY(-4px);
+}
 .categoria > span {
-    position: relative;
-    display: block;
-    width: 54px;
-    height: 54px;
-    border-radius: 25%;
+    display: grid;
+    place-items: center;
+    width: 58%;
+    aspect-ratio: 1;
+    border-radius: 14px;
+    background: #f8e4cf;
 }
 .categoria img {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 60%;
-    height: 60%;
+    width: 62%;
+    height: 62%;
     object-fit: contain;
+    background: transparent;
     cursor: pointer;
 }
+.categoria b {
+    font-weight: 500;
+    line-height: 1.1;
+}
 
-.categoria .corDoce{ background: #f7ded9; }
-.categoria .corCafe{ background: #f8e4cf; }
-.categoria .corBebida{ background: #dce8ee; }
-.categoria .corManha{ background: #f1dfcf; }
-.categoria .corSalgado{ background: #f8f2cf; }
-.categoria .corSanduiche{ background: rgba(221, 188, 175, 0.618); }
-.categoria .corSorvete{ background: #f9d9e6; }
-.categoria .corChocolate{ background: #e4d1c6; }
-.categoria .corSalgado img{ width: 70%; height: 70%; }
-.categoria .corSanduiche img{ width: 76%; height: 76%; }
-.categoria .corSorvete img{ width: 74%; height: 74%; }
+/* Cor do quadrado de cada ícone */
+.categoria.catDoces > span      { background: #f7dcd8; }
+.categoria.catCafes > span      { background: #f8e4cf; }
+.categoria.catBebidas > span    { background: #dde7ee; }
+.categoria.catPaes > span       { background: #f0dfd0; }
+.categoria.catSalgados > span   { background: #f9efc9; }
+.categoria.catSanduiches > span { background: #e8d3c8; }
+.categoria.catSorvetes > span   { background: #f9d9e5; }
+.categoria.catChocolates > span { background: #e4d2c4; }
+
+@media (max-width: 1050px) {
+    .listaCategorias {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        row-gap: 16px;
+    }
+}
 
 /* Filtros */
 .secaoFiltros {
@@ -753,6 +791,10 @@ footer {
     }
 }
 @media (max-width: 700px) {
+    .heroComprador{
+        background-color: #3b2417 !important;
+        background-image: none !important; 
+    }
     .container {
         width: min(100% - 32px, 1180px);
     }
@@ -764,9 +806,28 @@ footer {
         font-size: var(--fonte-media);
     }
     .buscaCabecalho {
-        flex: 1;
-        width: auto;
-        margin-left: 0;
+        display: none;
+    }
+    .buscaCabecalhoMobile {
+        display: grid;
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        margin-left: auto;
+        border: 1px solid rgba(255, 243, 231, .28);
+        border-radius: 50%;
+        color: var(--cor-background-bege);
+        font-size: 1.15rem;
+        transition: background .2s ease, color .2s ease;
+    }
+    .buscaCabecalhoMobile:hover {
+        background: var(--cor-laranja);
+        color: var(--cor-texto-claro);
+    }
+    .buscaCabecalhoMobile:focus-visible {
+        outline: 3px solid var(--cor-laranja-claro);
+        outline-offset: 2px;
     }
     .heroConteudo {
         min-height: auto;
@@ -778,8 +839,88 @@ footer {
     .heroFoto {
         display: none;
     }
+    .lojaCard{
+        width: 100%;
+        height: auto;
+    }
+    .lojaTopo{
+        flex-direction: column-reverse;
+    }
     .listaCategorias {
-        grid-template-columns: repeat(3, 1fr);
+        display: flex;
+        justify-content: flex-start;
+        gap: 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 16px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .carouselCategorias {
+        position: relative;
+    }
+    .carouselCategorias::before,
+    .carouselCategorias::after {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 1;
+        width: 52px;
+        content: "";
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s ease;
+    }
+    .carouselCategorias::before {
+        left: 0;
+        background: linear-gradient(90deg, #fcf1ed 12%, rgba(252, 241, 237, 0));
+    }
+    .carouselCategorias::after {
+        right: 0;
+        background: linear-gradient(270deg, #fcf1ed 12%, rgba(252, 241, 237, 0));
+    }
+    .carouselCategorias.temCategoriasEsquerda::before,
+    .carouselCategorias.temCategoriasDireita::after {
+        opacity: 1;
+    }
+    .setaCategorias {
+        position: absolute;
+        top: 50%;
+        z-index: 2;
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        transform: translateY(-50%);
+        border: 1px solid rgba(115, 70, 48, .2);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .96);
+        box-shadow: 0 2px 8px rgba(59, 36, 23, .18);
+        color: var(--cor-laranja-escuro);
+        cursor: pointer;
+    }
+    .setaCategorias[hidden] {
+        display: none;
+    }
+    .setaCategorias:focus-visible {
+        outline: 3px solid var(--cor-laranja);
+        outline-offset: 2px;
+    }
+    .setaCategoriasEsquerda {
+        left: 6px;
+    }
+    .setaCategoriasDireita {
+        right: 6px;
+    }
+    .listaCategorias::-webkit-scrollbar {
+        display: none;
+    }
+    .listaCategorias .categoria {
+        flex: 0 0 92px;
+        width: 92px;
+        max-width: none;
+        scroll-snap-align: start;
     }
 
 }
@@ -803,11 +944,12 @@ footer {
 }
 
 @media (max-width: 500px) {
-    .perfil {
-        display: none;
+    .lojaCard{
+        width: 100%;
+        height: auto;
     }
-    .buscaCabecalho input {
-        font-size: .68rem;
+    .lojaTopo{
+        flex-direction: column-reverse;
     }
     .heroTexto h1 {
         font-size: 2.35rem;
@@ -925,10 +1067,6 @@ footer {
     margin-top: 20px;
     margin-bottom: 18px;
 }
-.lojaTopo .lojaCard {
-    flex: 0 1 460px;
-}
-
 
 .listaProdutosLoja {
     grid-template-columns: repeat(5, 1fr);

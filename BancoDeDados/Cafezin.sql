@@ -266,7 +266,37 @@ INSERT INTO Usuario (email, senha, nome, tipo_usuario, telefone, foto_url) VALUE
 ('isabela.rocha@email.com', 'scrypt:32768:8:1$f3ZnA53To4ebWbp6$f9fdf756967d4a578e7f2967788e0a4f223794a5f68c2becd9c14387efc28792e8546c3e88552ccbf021bc0e2a5ca1dc50f15b0520b23d45c736e73c0fb105b7', 'Isabela Rocha', 'Comprador', '32997895622', NULL),
 ('matheus.correia@email.com', 'scrypt:32768:8:1$awDo4sSwNQjgy0Km$5f86c2034fbeae5e3ec879b0097954c0b41f1485b5f193fe80d3ee577d3edc0f70a58a8dab93d3c582f37f9c39fd10b41f6dfbc85c5eb7630c577cad2840c2e8', 'Matheus Correia', 'Comprador', '32998906733', NULL),
 ('larissa.andrade@email.com', 'scrypt:32768:8:1$mqpf5u7iLZ2qVkaa$a2985d7e207f2d5dae3ede6f41cb978994814937b8a85aaddad03929f4f6c36ec8215f87b481576e19511b44cf60b8f811a1976486d5e5bc1bd3f45fc26b1221', 'Larissa Andrade', 'Comprador', '32999017844', NULL),
-('vinicius.teixeira@email.com', 'scrypt:32768:8:1$OH5VejrRypwD5Z3D$e4d84a5bc0d13e78ae8bd81aa5db43387deefcf0e66ac483a97a47c1dfd4dbdbbff510f52c3a44b6272cba5fc71b752bff65dd129151b98fefc7df222c984f34', 'Vinicius Teixeira', 'Comprador', '32990128955', NULL);
+('vinicius.teixeira@email.com', 'scrypt:32768:8:1$OH5VejrRypwD5Z3D$e4d84a5bc0d13e78ae8bd81aa5db43387deefcf0e66ac483a97a47c1dfd4dbdbbff510f52c3a44b6272cba5fc71b752bff65dd129151b98fefc7df222c984f34', 'Vinicius Teixeira', 'Comprador', '32990128955', NULL),
+-- ==LOJAS 
+('contato@lecrocant.com', 'K7M1EvmP', 'Le Crocant', 'Loja', '34999900094', '/uploads/usuarios/626f41a8-e133-494e-b184-813904b89388.png'),
+('contato@bistrogato.com', 'd361c0XT', 'Bistrô Gatô', 'Loja', '34984432183', '/uploads/usuarios/1adb40e0-2f07-4823-9254-951282b2253e.png'),
+('contato@kantine.com', 'jbb26CNu', 'Kantine Matriz', 'Loja', '34996787881', '/uploads/usuarios/99ed96c5-f0f4-4c9d-b26c-d7a9e05214c5.png'),
+('contato@domfarina.com', 'rnv8F6jT', 'Casa Dom Farina', 'Loja', '34991540004', '/uploads/usuarios/86d9fe49-bd9a-48fd-92d6-7fd159f6563d.png'),
+('contato@donabaunilha.com', 'CDrcdcl7', 'Dona Baunilha', 'Loja', '34999440459', '/uploads/usuarios/33b22caa-bc1c-49ce-810d-809121bcb34a.png'),
+('contato@cafeeprosa.com', 'nqPnp2v0', 'Café e Prosa', 'Loja', '34984473970', '/uploads/usuarios/93518556-b21b-41a8-a7a6-560009d2632d.jpg'),
+('contato@insomnia.com', 'X183o8aR', 'Insomnia Café & Lounge', 'Loja', '3432267701', '/uploads/usuarios/21acddd7-52fd-4716-9bb6-3a7d5aa66ace.png'),
+('contato@tortini.com', '3aT3RHqJ', 'Tortini', 'Loja', '34999795169', '/uploads/usuarios/f2166aad-144b-4ae4-8124-32a81c15a349.png'),
+('contato@mendels.com', 't2VXacNF', 'Mendel''s Confeitaria e Café', 'Loja', '34998690123', '/uploads/usuarios/dc556a78-f7e0-498e-a8a7-3815b522ebae.jpg'),
+('contato@cosycoffee.com', 'J3D1TOot', 'CosyCoffee', 'Loja', '34998142569', '/uploads/usuarios/43835e76-d363-4f4a-844c-7545c9ee519f.png'),
+('contato@cafemineiroblessed.com', 'aQp7g2Ji', 'Café Mineiro Blessed', 'Loja', '3432147005', '/uploads/usuarios/2539ded5-5fa5-4212-8284-b74f8e3c94d5.jpg'),
+('contato@villafinotti.com', '18cDOtfW', 'Villa Finotti', 'Loja', '3430460060', '/uploads/usuarios/494e05ac-7660-47b5-8d4c-1080b7bedd37.png'),
+('contato@clubcafe.com', 'WTmAKcx5', 'Club Café', 'Loja', '34991917461', '/uploads/usuarios/bf197c96-3ac2-4eee-bcd1-bf166d6ccc46.jpg'),
+('contato@favadoceria.com', '0TgRJSQ4', 'Fava Doceria', 'Loja', '34991635721', '/uploads/usuarios/843019da-f4d9-4a68-b797-443bcecbce7c.jpeg'),
+('contato@mundocafe.com', 'muC6V9ri', 'Mundo Café', 'Loja', '3432315218', '/uploads/usuarios/f48e78a8-6248-4862-82bf-e62107301095.png'),
+('contato@villacapoli.com', 'qGyv0tqO', 'Villa Capoli', 'Loja', '34999660225', '/uploads/usuarios/93be3bb9-878b-46a3-9371-d8a8f176bb00.png'),
+('contato@vozzuca.com', 'v7gXq05e', 'Vozzuca', 'Loja', '3432176823', '/uploads/usuarios/2d987e30-d2e5-46e1-a1f3-cd9072a44c48.png'),
+('contato@babuska.com', 'GPjkhv8T', 'Babuska', 'Loja', '3432100808', '/uploads/usuarios/979c3943-1155-4d0b-bcb5-32b77923c191.png'),
+('contato@villacarioca.com', 'fDVQY3BE', 'Villa Carioca', 'Loja', '3432214158', '/uploads/usuarios/8883890b-293a-4de9-bdc5-3410caf4dde9.jpg'),
+('contato@deliciart.com', 'sl1dQNaH', 'Deliciart', 'Loja', '34998728805', '/uploads/usuarios/58e3177f-5dd9-488c-9839-f4554e588237.png'),
+('contato@bellaparis.com', 'tJCr2VYB', 'Bella Paris', 'Loja', '3432555333', '/uploads/usuarios/f707ebaf-bdb3-4462-8174-12b5413a1feb.png'),
+('contato@casatres.com', 'NbE8Z7w9', 'Casa Três', 'Loja', '34984191379', '/uploads/usuarios/0acb1d3e-ed58-4714-9f11-1d3d78f625e1.jpg'),
+('contato@flordeminas.com', 'Kr0jOSxx', 'Bakery Flor de Minas', 'Loja', '3432373642', '/uploads/usuarios/9b7fc577-54d2-4372-85c8-8d57f9ca93f1.png'),
+('contato@vienapaes.com', 'e2xofTBX', 'Viena Pães', 'Loja', '34991328500', '/uploads/usuarios/54268859-d119-48f8-ba16-8744c5c87271.jpg'),
+('contato@affinis.com', '1I5SEaRc', 'Affinis', 'Loja', '3433068401', '/uploads/usuarios/bf9a32e4-418c-454e-824b-27ee440b4a87.png'),
+('contato@nossosabor.com', 'I4lQ9lIa', 'Nosso Sabor', 'Loja', '34996706469', '/uploads/usuarios/fe3a96c9-0707-4040-988c-1d662a02a124.jpg'),
+('contato@votereza.com', 'Hqb5nl2e', 'Vó Tereza', 'Loja', '34996666445', '/uploads/usuarios/cfde36cf-8eec-4b04-a827-38c84870c734.jpg'),
+('contato@tocadospaes.com', 'qSMq5I62', 'Toca dos Pães', 'Loja', '34999616952', '/uploads/usuarios/ab7cdb55-ece1-4342-a251-82b2e75d2b9c.jpg'),
+('contato@sublime.com', '4AvzWJwU', 'Sublime Cafeteria', 'Loja', '34998885240', '/uploads/usuarios/ee8e2c09-1cc8-4314-bf88-02d6f9eb0fe6.png');
 
 -- =========================================================
 -- ENDERECO
@@ -293,7 +323,38 @@ INSERT INTO Endereco (nome_logradouro, numero, bairro, cidade, estado, cep) VALU
 ('Avenida Beira Rio', '88', 'Fábricas', 'São João del Rei', 'MG', '36301100'),
 ('Rua Dom Pedro II', '145', 'São Dimas', 'São João del Rei', 'MG', '36302100'),
 ('Rua Padre Toledo', '62', 'Colônia do Marçal', 'São João del Rei', 'MG', '36304100'),
-('Rua Prefeito Alaor Prata', '210', 'Vila Belo Horizonte', 'São João del Rei', 'MG', '36305100');
+('Rua Prefeito Alaor Prata', '210', 'Vila Belo Horizonte', 'São João del Rei', 'MG', '36305100'),
+-- == ENDEREÇO DAS LOJAS
+('Avenida João Pinheiro', '3088', 'Brasil', 'Uberlândia', 'MG', '38400714'),
+('Rua dos Carrijos', '445', 'Saraiva', 'Uberlândia', 'MG', '38408054'),
+('Avenida Getúlio Vargas', '1846', 'Daniel Fonseca', 'Uberlândia', 'MG', '38400329'),
+('Rua Otília Souza Oliveira', '270', 'Morada da Colina', 'Uberlândia', 'MG', '38411006'),
+('Rua Duque de Caxias', '998', 'Lídice', 'Uberlândia', 'MG', '38400144'),
+('Avenida Vasconcelos Costa', '1053', 'Martins', 'Uberlândia', 'MG', '38400448'),
+('Rua dos Pardais', '195', 'Cidade Jardim', 'Uberlândia', 'MG', '38412108'),
+('Avenida Landscape', '2115', 'Jardim Sul', 'Uberlândia', 'MG', '38411694'),
+('Rua Paraúna', '61', 'Saraiva', 'Uberlândia', 'MG', '38408024'),
+('Rua Jamil Tannús', '320', 'Lídice', 'Uberlândia', 'MG', '38400134'),
+('Avenida Belarmino Cotta Pacheco', '1260', 'Santa Mônica', 'Uberlândia', 'MG', '38408168'),
+('Rua José Paes de Almeida', '500', 'Santa Mônica', 'Uberlândia', 'MG', '38408140'),
+('Avenida dos Vinhedos', '1100', 'Jardim Karaíba', 'Uberlândia', 'MG', '38411215'),
+('Avenida Francisco Galassi', '1450', 'Morada da Colina', 'Uberlândia', 'MG', '38411149'),
+('Rua Souza Costa', '151', 'Tabajaras', 'Uberlândia', 'MG', '38400232'),
+('Avenida Uirapuru', '1381', 'Cidade Jardim', 'Uberlândia', 'MG', '38412166'),
+('Rua Carajás', '384', 'Lídice', 'Uberlândia', 'MG', '38400074'),
+('Avenida João Pinheiro', '1758', 'Nossa Senhora Aparecida', 'Uberlândia', 'MG', '38400712'),
+('Rua da Carioca', '1095', 'Patrimônio', 'Uberlândia', 'MG', '38411046'),
+('Rua Marquês Póvoa', '12', 'Osvaldo Rezende', 'Uberlândia', 'MG', '38400438'),
+('Praça Clarinda de Freitas', '143', 'Presidente Roosevelt', 'Uberlândia', 'MG', '38401081'),
+('Rua Barão de Camargos', '297', 'Centro', 'Uberlândia', 'MG', '38400160'),
+('Avenida Doutor Laerte Vieira Gonçalves', '895', 'Santa Mônica', 'Uberlândia', 'MG', '38408176'),
+('Avenida Afonso Pena', '3587', 'Brasil', 'Uberlândia', 'MG', '38400710'),
+('Avenida Belarmino Cotta Pacheco', '1166', 'Santa Mônica', 'Uberlândia', 'MG', '38408168'),
+('Rua José Agostinho', '267', 'Custódio Pereira', 'Uberlândia', 'MG', '38405196'),
+('Rua Olegário Maciel', '255', 'Centro', 'Uberlândia', 'MG', '38400084'),
+('Avenida Seme Simão', '481', 'Granada', 'Uberlândia', 'MG', '38410094'),
+('Avenida Belarmino Cotta Pacheco', '920', 'Santa Mônica', 'Uberlândia', 'MG', '38408168');
+
 
 -- =========================================================
 -- PAGAMENTO
@@ -334,12 +395,12 @@ INSERT INTO Pagamento (tipo, data) VALUES
 -- CATEGORIA
 -- =========================================================
 INSERT INTO Categoria (nome_categoria) VALUES
-('Cafe'),
-('Pao'),
+('Cafés'),
+('Pães'),
 ('Doces'),
 ('Bebidas'),
 ('Salgados'),
-('Sanduiches'),
+('Sanduíches'),
 ('Sorvetes'),
 ('Chocolates');
 
@@ -403,7 +464,36 @@ INSERT INTO Loja (cnpj,horario_abertura,horario_fecha,cod_endereco,cod_usuario) 
 ('61947582000523', '07:00:00', '20:00:00', 14, 23), -- 9: Theatro Café
 ('73158249000617', '06:30:00', '18:00:00', 15, 24), -- 10: Pão Nosso
 ('84269371000734', '09:00:00', '19:00:00', 16, 25), -- 11: Confeitaria Doce Encanto
-('95371482000819', '08:30:00', '20:00:00', 17, 26); -- 12: Empório das Bebidas
+('95371482000819', '08:30:00', '20:00:00', 17, 26), -- 12: Empório das Bebidas
+('17521907000107', '06:00:00', '20:30:00', 23, 32), -- 13: Le Crocant
+('51656672000190', '14:00:00', '19:00:00', 24, 33), -- 14: Bistrô Gatô
+('36968743000105', '08:00:00', '19:00:00', 25, 34), -- 15: Kantine Matriz
+('59947157000171', '08:00:00', '18:30:00', 26, 35), -- 16: Casa Dom Farina
+('39522579000198', '09:00:00', '19:00:00', 27, 36), -- 17: Dona Baunilha
+('65847708000128', '08:30:00', '17:00:00', 28, 37), -- 18: Café e Prosa
+('21949887000139', '08:00:00', '17:00:00', 29, 38), -- 19: Insomnia Café & Lounge
+('42261828000143', '09:00:00', '19:00:00', 30, 39), -- 20: Tortini
+('27097325000190', '13:00:00', '19:00:00', 31, 40), -- 21: Mendel's Confeitaria e Café
+(NULL,             '09:00:00', '18:00:00', 32, 41), -- 22: CosyCoffee (CNPJ não localizado)
+('13979682000178', '08:30:00', '19:00:00', 33, 42), -- 23: Café Mineiro Blessed
+('28936411000102', '12:00:00', '20:00:00', 34, 43), -- 24: Villa Finotti
+('63010030000107', '09:00:00', '19:00:00', 35, 44), -- 25: Club Café
+('37737654000102', '08:00:00', '20:00:00', 36, 45), -- 26: Fava Doceria
+('50208623000122', '08:00:00', '18:00:00', 37, 46), -- 27: Mundo Café
+('52764431000128', '14:00:00', '20:00:00', 38, 47), -- 28: Villa Capoli
+('07376099000170', '08:00:00', '19:30:00', 39, 48), -- 29: Vozzuca
+('19226696000105', '06:00:00', '19:30:00', 40, 49), -- 30: Babuska
+('32074565000100', '06:00:00', '22:00:00', 41, 50), -- 31: Villa Carioca
+(NULL,             '06:00:00', '19:30:00', 42, 51), -- 32: Deliciart (CNPJ não localizado)
+('57848650000109', '06:00:00', '22:00:00', 43, 52), -- 33: Bella Paris
+('44617997000107', '08:00:00', '18:00:00', 44, 53), -- 34: Casa Três
+('38068934000138', '06:00:00', '20:00:00', 45, 54), -- 35: Bakery Flor de Minas
+('35711515000184', '07:00:00', '18:30:00', 46, 55), -- 36: Viena Pães
+('31318921000120', '08:00:00', '18:00:00', 47, 56), -- 37: Affinis
+('55834973000118', '05:45:00', '18:30:00', 48, 57), -- 38: Nosso Sabor
+('25404112000210', '08:00:00', '19:00:00', 49, 58), -- 39: Vó Tereza
+('04246541000155', '06:00:00', '19:00:00', 50, 59), -- 40: Toca dos Pães
+('37521489000157', '09:00:00', '19:00:00', 51, 60); -- 41: Sublime Cafeteria
 
 INSERT INTO LojaFavorita (cod_loja, cod_comprador) VALUES
 (1, 1), (5, 1), (8, 1),
@@ -427,74 +517,66 @@ INSERT INTO LojaFavorita (cod_loja, cod_comprador) VALUES
 -- Loja 12 = Empório das Bebidas
 -- =========================================================
 INSERT INTO Produto (cod_loja, nome, descricao, preco, disponibilidade, cod_categoria) VALUES
-(1, 'Café Expresso', 'Café expresso tradicional', 6.50, TRUE, 1),
-(1, 'Cappuccino', 'Cappuccino cremoso com canela', 9.00, TRUE, 1),
-(1, 'Café com Leite', 'Café com leite quente', 7.00, TRUE, 1),
-(1, 'Torta de Limão', 'Fatia de torta de limão', 8.50, FALSE, 3),
-(2, 'Pão Francês', 'Pão francês fresquinho, unidade', 0.80, TRUE, 2),
-(2, 'Pão de Queijo', 'Pão de queijo mineiro tradicional', 3.50, TRUE, 2),
-(2, 'Croissant', 'Croissant amanteigado', 6.00, TRUE, 2),
-(3, 'Brigadeiro', 'Brigadeiro gourmet, unidade', 2.50, TRUE, 3),
-(3, 'Bolo de Chocolate', 'Fatia de bolo de chocolate', 8.00, TRUE, 3),
-(3, 'Pudim', 'Pudim de leite condensado', 7.50, TRUE, 3),
-(4, 'Pão Italiano', 'Pão italiano de casca crocante, unidade', 5.50, TRUE, 2),
-(4, 'Broa de Fubá', 'Broa de fubá tradicional mineira', 4.00, TRUE, 2),
-(4, 'Rosca Doce', 'Rosca doce recheada com goiabada', 12.00, TRUE, 2),
-(4, 'Coxinha de Frango', 'Coxinha de frango cremosa, unidade', 6.50, TRUE, 5),
-(4, 'Pastel de Queijo', 'Pastel assado recheado com queijo', 7.00, TRUE, 5),
-(4, 'Esfirra de Carne', 'Esfirra aberta de carne temperada', 6.00, TRUE, 5),
--- Loja 5: Cafeteria Trilho Real
-(5, 'Café Coado', 'Café coado na hora, xícara', 5.00, TRUE, 1),
-(5, 'Mocaccino', 'Mistura de café expresso com chocolate', 10.50, TRUE, 1),
-(5, 'Chá Mate Gelado', 'Chá mate gelado com limão', 6.00, TRUE, 4),
-(5, 'Vitamina de Banana', 'Vitamina de banana com leite', 8.00, TRUE, 4),
-(5, 'Suco de Laranja Natural', 'Suco de laranja espremido na hora', 7.50, TRUE, 4),
-(5, 'Água com Gás', 'Água mineral com gás, 500ml', 4.00, TRUE, 4),
--- Loja 6: Doceria Sabor Mineiro
-(6, 'Doce de Leite', 'Doce de leite artesanal, pote 300g', 15.00, TRUE, 3),
-(6, 'Bolo de Fubá com Goiabada', 'Fatia de bolo de fubá com goiabada derretida', 9.00, TRUE, 3),
-(6, 'Cocada', 'Cocada branca cremosa', 5.50, TRUE, 3),
-(6, 'Ambrosia', 'Doce mineiro de leite e ovos', 6.50, TRUE, 3),
-(6, 'Quindim', 'Quindim tradicional, unidade', 5.00, TRUE, 3),
-(6, 'Paçoca Gourmet', 'Paçoca gourmet de amendoim', 4.50, TRUE, 3),
--- Loja 7: Hamburgueria Point 33
-(7, 'X-Burguer', 'Hambúrguer com queijo e molho especial', 16.00, TRUE, 6),
-(7, 'X-Salada', 'Hambúrguer com queijo, alface e tomate', 18.00, TRUE, 6),
-(7, 'X-Bacon', 'Hambúrguer com queijo e bacon crocante', 20.00, TRUE, 6),
-(7, 'Misto Quente', 'Pão, presunto e queijo na chapa', 9.00, TRUE, 6),
-(7, 'Cachorro-Quente Completo', 'Cachorro-quente com molho, milho e batata palha', 12.00, TRUE, 6),
-(7, 'Batata Frita', 'Porção de batata frita crocante', 14.00, TRUE, 6),
--- Loja 8: Sorveteria Gelato Real
-(8, 'Picolé de Morango', 'Picolé artesanal de morango', 5.00, TRUE, 7),
-(8, 'Casquinha de Chocolate', 'Casquinha com sorvete de chocolate', 6.00, TRUE, 7),
-(8, 'Açaí na Tigela', 'Açaí batido com granola e banana', 15.00, TRUE, 7),
-(8, 'Sorvete de Flocos', 'Bola de sorvete de flocos', 7.00, TRUE, 7),
-(8, 'Milk Shake de Morango', 'Milk shake cremoso de morango', 13.00, TRUE, 7),
--- Loja 9: Theatro Café
-(9, 'Espresso Duplo', 'Dose dupla de café espresso', 7.50, TRUE, 1),
-(9, 'Café Gelado', 'Café espresso servido com gelo', 9.00, TRUE, 1),
-(9, 'Chocolate Quente', 'Chocolate quente cremoso', 8.50, TRUE, 1),
-(9, 'Torta de Maçã', 'Fatia de torta de maçã com canela', 10.00, TRUE, 3),
-(9, 'Scone com Geleia', 'Scone amanteigado com geleia de frutas vermelhas', 9.50, TRUE, 3),
--- Loja 10: Pão Nosso
-(10, 'Pão de Forma Integral', 'Pão de forma integral, unidade', 8.00, TRUE, 2),
-(10, 'Baguete', 'Baguete francesa crocante', 6.50, TRUE, 2),
-(10, 'Pão Doce', 'Pão doce recheado com creme', 5.50, TRUE, 2),
-(10, 'Rosquinha de Coco', 'Rosquinha assada com coco ralado', 4.00, TRUE, 2),
-(10, 'Pão de Alho', 'Pão de alho amanteigado, porção', 12.00, TRUE, 2),
--- Loja 11: Confeitaria Doce Encanto
-(11, 'Trufa de Chocolate', 'Trufa artesanal de chocolate meio amargo', 4.50, TRUE, 8),
-(11, 'Bombom Recheado', 'Bombom recheado com brigadeiro', 3.50, TRUE, 8),
-(11, 'Brownie', 'Brownie de chocolate com nozes', 8.00, TRUE, 3),
-(11, 'Beijinho', 'Beijinho de coco, unidade', 2.80, TRUE, 3),
-(11, 'Torta de Ninho com Morango', 'Fatia de torta de leite ninho com morango', 12.00, TRUE, 3),
--- Loja 12: Empório das Bebidas
-(12, 'Refrigerante Lata', 'Refrigerante gelado, lata 350ml', 6.00, TRUE, 4),
-(12, 'Suco de Uva Integral', 'Suco de uva integral, 300ml', 9.00, TRUE, 4),
-(12, 'Energético', 'Bebida energética, lata 250ml', 10.00, TRUE, 4),
-(12, 'Água Mineral', 'Água mineral sem gás, 500ml', 3.50, TRUE, 4),
-(12, 'Chá Gelado de Pêssego', 'Chá gelado sabor pêssego, 300ml', 7.00, TRUE, 4),
-(12, 'Café Gelado Garrafa', 'Café gelado adoçado, garrafa 300ml', 8.50, TRUE, 4);
+(1,'Café Expresso','Café expresso tradicional',6.50,1,1,'/uploads/produtos/3775e11585b0495ba1f3c22bb52876b6.jpg'),
+(1,'Cappuccino','Cappuccino cremoso com canela',9.00,1,1,'/uploads/produtos/1da050707ec843e9af057972bb130cfe.jpg'),
+(1,'Café com Leite','Café com leite quente',7.00,1,1,'/uploads/produtos/9ea80ca5d2024e048154d6d4bde6b562.jpg'),
+(1,'Torta de Limão','Fatia de torta de limão',8.50,0,3,''),
+(2,'Pão Francês','Pão francês fresquinho, unidade',0.80,1,2,'/uploads/produtos/801329e2b85c414f92c1231d1e759c39.jpg'),
+(2,'Pão de Queijo','Pão de queijo mineiro tradicional',3.50,1,2,'/uploads/produtos/4795654bfa864ae88233c8d98a9eb39c.jpg'),
+(2,'Croissant','Croissant amanteigado',6.00,1,2,'/uploads/produtos/8810470a8e3b4a14a3a89dcd8e669407.jpg'),
+(3,'Brigadeiro','Brigadeiro gourmet, unidade',2.50,1,3,'/uploads/produtos/98c6a214c3e0485ba13385a0441a01c8.jpg'),
+(3,'Bolo de Chocolate','Fatia de bolo de chocolate',8.00,1,3,'/uploads/produtos/edb06d5fb68f493385dc6d020a960f97.jpg'),
+(3,'Pudim','Pudim de leite condensado',7.50,1,3,'/uploads/produtos/42c74367cd3e4964869d78abf1598c42.jpg'),
+(4,'Pão Italiano','Pão italiano de casca crocante, unidade',5.50,1,2,'/uploads/produtos/83deebf768fd41a19a3d42ba34ee883d.jpg'),
+(4,'Broa de Fubá','Broa de fubá tradicional mineira',4.00,1,2,''),
+(4,'Rosca Doce','Rosca doce recheada com goiabada',12.00,1,2,''),
+(4,'Coxinha de Frango','Coxinha de frango cremosa, unidade',6.50,1,5,''),
+(4,'Pastel de Queijo','Pastel assado recheado com queijo',7.00,1,5,''),
+(4,'Esfirra de Carne','Esfirra aberta de carne temperada',6.00,1,5,''),
+(5,'Café Coado','Café coado na hora, xícara',5.00,1,1,'/uploads/produtos/a62e80901709433394e8a64f92326c8b.jpg'),
+(5,'Mocaccino','Mistura de café expresso com chocolate',10.50,1,1,''),
+(5,'Chá Mate Gelado','Chá mate gelado com limão',6.00,1,4,'img/indexComprador/chamate.jpg'),
+(5,'Vitamina de Banana','Vitamina de banana com leite',8.00,1,4,'img/indexComprador/vitaminabanana.jpg'),
+(5,'Suco de Laranja Natural','Suco de laranja espremido na hora',7.50,1,4,'img/indexComprador/sucodelaranja.jpg'),
+(5,'Água com Gás','Água mineral com gás, 500ml',4.00,1,4,''),
+(6,'Doce de Leite','Doce de leite artesanal, pote 300g',15.00,1,3,''),
+(6,'Bolo de Fubá com Goiabada','Fatia de bolo de fubá com goiabada derretida',9.00,1,3,''),
+(6,'Cocada','Cocada branca cremosa',5.50,1,3,''),
+(6,'Ambrosia','Doce mineiro de leite e ovos',6.50,1,3,''),
+(6,'Quindim','Quindim tradicional, unidade',5.00,1,3,''),
+(6,'Paçoca Gourmet','Paçoca gourmet de amendoim',4.50,1,3,''),
+(7,'X-Burguer','Hambúrguer com queijo e molho especial',16.00,1,6,''),
+(7,'X-Salada','Hambúrguer com queijo, alface e tomate',18.00,1,6,''),
+(7,'X-Bacon','Hambúrguer com queijo e bacon crocante',20.00,1,6,''),
+(7,'Misto Quente','Pão, presunto e queijo na chapa',9.00,1,6,''),
+(7,'Cachorro-Quente Completo','Cachorro-quente com molho, milho e batata palha',12.00,1,6,''),
+(7,'Batata Frita','Porção de batata frita crocante',14.00,1,6,''),
+(8,'Picolé de Morango','Picolé artesanal de morango',5.00,1,7,''),
+(8,'Casquinha de Chocolate','Casquinha com sorvete de chocolate',6.00,1,7,''),
+(8,'Açaí na Tigela','Açaí batido com granola e banana',15.00,1,7,''),
+(8,'Sorvete de Flocos','Bola de sorvete de flocos',7.00,1,7,''),
+(8,'Milk Shake de Morango','Milk shake cremoso de morango',13.00,1,7,''),
+(9,'Espresso Duplo','Dose dupla de café espresso',7.50,1,1,''),
+(9,'Café Gelado','Café espresso servido com gelo',9.00,1,1,''),
+(9,'Chocolate Quente','Chocolate quente cremoso',8.50,1,1,''),
+(9,'Torta de Maçã','Fatia de torta de maçã com canela',10.00,1,3,''),
+(9,'Scone com Geleia','Scone amanteigado com geleia de frutas vermelhas',9.50,1,3,''),
+(10,'Pão de Forma Integral','Pão de forma integral, unidade',8.00,1,2,''),
+(10,'Baguete','Baguete francesa crocante',6.50,1,2,''),
+(10,'Pão Doce','Pão doce recheado com creme',5.50,1,2,''),
+(10,'Rosquinha de Coco','Rosquinha assada com coco ralado',4.00,1,2,''),
+(10,'Pão de Alho','Pão de alho amanteigado, porção',12.00,1,2,''),
+(11,'Trufa de Chocolate','Trufa artesanal de chocolate meio amargo',4.50,1,8,''),
+(11,'Bombom Recheado','Bombom recheado com brigadeiro',3.50,1,8,''),
+(11,'Brownie','Brownie de chocolate com nozes',8.00,1,3,''),
+(11,'Beijinho','Beijinho de coco, unidade',2.80,1,3,''),
+(11,'Torta de Ninho com Morango','Fatia de torta de leite ninho com morango',12.00,1,3,''),
+(12,'Refrigerante Lata','Refrigerante gelado, lata 350ml',6.00,1,4,''),
+(12,'Suco de Uva Integral','Suco de uva integral, 300ml',9.00,1,4,''),
+(12,'Energético','Bebida energética, lata 250ml',10.00,1,4,''),
+(12,'Água Mineral','Água mineral sem gás, 500ml',3.50,1,4,''),
+(12,'Chá Gelado de Pêssego','Chá gelado sabor pêssego, 300ml',7.00,1,4,''),
+(12,'Café Gelado Garrafa','Café gelado adoçado, garrafa 300ml',8.50,1,4,'');
 
 -- =========================================================
 -- PEDIDO
@@ -648,5 +730,3 @@ INSERT INTO AvaliacaoProduto (data, descricao, nota, horario, cod_produto, cod_c
 ('2026-09-23', 'Excelente para começar o dia', 5, '07:50:00', 1, 6),
 ('2026-09-23', 'Cappuccino cremoso, adorei', 5, '08:05:00', 2, 7),
 ('2026-09-23', 'Muito bom, mas achei meio doce', 4, '08:55:00', 18, 6);
-
-

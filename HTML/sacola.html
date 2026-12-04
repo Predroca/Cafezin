@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="CSS/indexComp.css">
     <link rel="stylesheet" href="CSS/sacola.css">
     <link rel="stylesheet" href="CSS/perfilComprador.css">
+    <link rel="icon" type="image/svg+xml" href="icones/cafezin-icone.svg">
 </head>
 <body id="topo">
     <!--
@@ -58,8 +59,8 @@
 
                 <div class="conteudoSacola" id="conteudoSacola">
 
-                    <!-- Área com scroll: só ela desce (produtos da sacola + mais produtos da loja) -->
-                    <div class="areaRolagem" id="areaRolagem" tabindex="0" role="region" aria-label="Produtos da sacola. Role para ver mais produtos da loja.">
+                    <!-- Área com scroll: só ela desce (produtos da sacola + endereço de entrega) -->
+                    <div class="areaRolagem" id="areaRolagem" tabindex="0" role="region" aria-label="Produtos da sacola e endereço de entrega. Role para ver tudo.">
 
                         <!-- Produtos da sacola -->
                         <section class="painelSacola" aria-labelledby="tituloSacola">
@@ -103,121 +104,19 @@
                         </div>
                         </section>
 
-                        <!-- Adicionar mais produtos da mesma loja -->
-                        <section class="painelSacola painelMaisProdutos" id="maisProdutos" aria-labelledby="tituloMaisProdutos">
+                        <!-- Endereço de entrega (endereços do comprador: GET /enderecos) -->
+                        <section class="painelSacola painelEndereco" id="enderecoEntrega" aria-labelledby="tituloEndereco">
                             <div class="cabecalhoPainel">
-                                <h2 class="tituloSecao" id="tituloMaisProdutos">Adicione mais produtos de</h2> 
-                                <span class="tituloSecao" id="nomeLoja">Empório do Café</span>
-                                <p class="subtituloSecao">Mais produtos para completar sua sacola.</p>
+                                <h2 class="tituloSecao" id="tituloEndereco">Endereço de entrega</h2>
+                                <p class="subtituloSecao">Escolha onde quer receber o seu pedido.</p>
                             </div>
 
-                            <div class="lojaTopo">
-                                <a class="linkSecao" href="produtosLoja.html?loja=1">Ver mais <i class="bi bi-chevron-right"></i></a>
-                            </div>
+                            <div class="listaEnderecos" id="listaEnderecos" role="radiogroup" aria-labelledby="tituloEndereco"></div>
 
-                            <div class="listaLojasWraper">
-                                <button class="setaLojas setaLojasEsquerda" aria-label="Ver produtos anteriores" type="button">
-                                    <i class="bi bi-chevron-left"></i>
-                                </button>
+                            <p class="mensagemEndereco" id="mensagemEndereco" role="status" aria-live="polite"></p>
 
-                                <div class="listaLojasOut">
-                                <article class="OutrasLojasCard cartaoProdutoSugerido" data-produto-id="1" data-preco="15.00">
-                                    <img src="img/indexComprador/ProdutoExemplar1.jpg" alt="Chocolate quente cremoso" class="imagemProdutoSugerido">
-                                    <div class="produtoInfo">
-                                        <h3 class="produtoNome">Chocolate quente cremoso</h3>
-                                        <span>Com chocolate meio amargo</span>
-                                        <strong class="preco">R$ 15,00</strong>
-                                    </div>
-                                    <button type="button" class="adicionar botaoAdicionarSugerido" aria-label="Adicionar chocolate quente cremoso à sacola"><i class="bi bi-plus-lg"></i></button>
-                                </article>
-
-                                <article class="OutrasLojasCard cartaoProdutoSugerido" data-produto-id="4" data-preco="25.00">
-                                    <img src="img/indexComprador/ProdutoExemplar4.jpg" alt="Bolo de cenoura caseiro" class="imagemProdutoSugerido">
-                                    <div class="produtoInfo">
-                                        <h3 class="produtoNome">Bolo de cenoura caseiro</h3>
-                                        <span>Fatia generosa com brigadeiro belga</span>
-                                        <strong class="preco">R$ 25,00</strong>
-                                    </div>
-                                    <button type="button" class="adicionar botaoAdicionarSugerido" aria-label="Adicionar bolo de cenoura caseiro à sacola"><i class="bi bi-plus-lg"></i></button>
-                                </article>
-
-                                <article class="OutrasLojasCard cartaoProdutoSugerido" data-produto-id="3" data-preco="5.90">
-                                    <img src="img/indexComprador/ProdutoExemplar3.jpg" alt="Baguete caseira" class="imagemProdutoSugerido">
-                                    <div class="produtoInfo">
-                                        <h3 class="produtoNome">Baguete caseira</h3>
-                                        <span>Sem glúten, contém noz moscada.</span>
-                                        <strong class="preco">R$ 5,90</strong>
-                                    </div>
-                                    <button type="button" class="adicionar botaoAdicionarSugerido" aria-label="Adicionar baguete caseira à sacola"><i class="bi bi-plus-lg"></i></button>
-                                </article>
-
-                                <article class="OutrasLojasCard cartaoProdutoSugerido" data-produto-id="2" data-preco="11.99">
-                                    <img src="img/indexComprador/ProdutoExemplar2.jpg" alt="Sanduíche natural de frango" class="imagemProdutoSugerido">
-                                    <div class="produtoInfo">
-                                        <h3 class="produtoNome">Sanduíche natural de frango</h3>
-                                        <span>Pão integral, frango desfiado, requeijão, tomate, alface...</span>
-                                        <strong class="preco">R$ 11,99</strong>
-                                    </div>
-                                    <button type="button" class="adicionar botaoAdicionarSugerido" aria-label="Adicionar sanduíche natural de frango à sacola"><i class="bi bi-plus-lg"></i></button>
-                                </article>
-
-                                <!-- Cards modelo (sem conteúdo) para testar o carrossel e personalizar -->
-                                <article class="OutrasLojasCard cartaoProdutoSugerido" data-produto-id="5" data-preco="0.00">
-                                    <div class="placeholderFoto fotoProduto" role="img" aria-label="Espaço para foto do produto">
-                                        <i class="bi bi-image"></i>
-                                        <span>Foto do produto</span>
-                                    </div>
-                                    <div class="produtoInfo">
-                                        <h3 class="produtoNome">Nome do produto</h3>
-                                        <span>Descrição do produto</span>
-                                        <strong class="preco">R$ 0,00</strong>
-                                    </div>
-                                    <button type="button" class="adicionar botaoAdicionarSugerido" aria-label="Adicionar produto à sacola"><i class="bi bi-plus-lg"></i></button>
-                                </article>
-
-                                <article class="OutrasLojasCard cartaoProdutoSugerido" data-produto-id="6" data-preco="0.00">
-                                    <div class="placeholderFoto fotoProduto" role="img" aria-label="Espaço para foto do produto">
-                                        <i class="bi bi-image"></i>
-                                        <span>Foto do produto</span>
-                                    </div>
-                                    <div class="produtoInfo">
-                                        <h3 class="produtoNome">Nome do produto</h3>
-                                        <span>Descrição do produto</span>
-                                        <strong class="preco">R$ 0,00</strong>
-                                    </div>
-                                    <button type="button" class="adicionar botaoAdicionarSugerido" aria-label="Adicionar produto à sacola"><i class="bi bi-plus-lg"></i></button>
-                                </article>
-
-                                <article class="OutrasLojasCard cartaoProdutoSugerido" data-produto-id="7" data-preco="0.00">
-                                    <div class="placeholderFoto fotoProduto" role="img" aria-label="Espaço para foto do produto">
-                                        <i class="bi bi-image"></i>
-                                        <span>Foto do produto</span>
-                                    </div>
-                                    <div class="produtoInfo">
-                                        <h3 class="produtoNome">Nome do produto</h3>
-                                        <span>Descrição do produto</span>
-                                        <strong class="preco">R$ 0,00</strong>
-                                    </div>
-                                    <button type="button" class="adicionar botaoAdicionarSugerido" aria-label="Adicionar produto à sacola"><i class="bi bi-plus-lg"></i></button>
-                                </article>
-
-                                <article class="OutrasLojasCard cartaoProdutoSugerido" data-produto-id="8" data-preco="0.00">
-                                    <div class="placeholderFoto fotoProduto" role="img" aria-label="Espaço para foto do produto">
-                                        <i class="bi bi-image"></i>
-                                        <span>Foto do produto</span>
-                                    </div>
-                                    <div class="produtoInfo">
-                                        <h3 class="produtoNome">Nome do produto</h3>
-                                        <span>Descrição do produto</span>
-                                        <strong class="preco">R$ 0,00</strong>
-                                    </div>
-                                    <button type="button" class="adicionar botaoAdicionarSugerido" aria-label="Adicionar produto à sacola"><i class="bi bi-plus-lg"></i></button>
-                                </article>
-                                </div>
-
-                                <button class="setaLojas setaLojasDireita" aria-label="Ver próximos produtos" type="button">
-                                    <i class="bi bi-chevron-right"></i>
-                                </button>
+                            <div class="linhaGerenciarEnderecos">
+                                <a class="acaoLinha" href="PerfilComprador.html">Gerenciar endereços</a>
                             </div>
                         </section>
                     </div>
@@ -283,9 +182,13 @@
     <div vw class="enabled"> <div vw-access-button class="active"></div> <div vw-plugin-wrapper> <div class="vw-plugin-top-wrapper"></div> </div> </div> <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script> <script> new window.VLibras.Widget('https://vlibras.gov.br/app'); </script>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="JavaScript/Comprador/indexCompradorScrollLateral.js"></script>
-    <script src="JavaScript/Comprador/sacolaDados.js"></script>
-    <script src="JavaScript/Comprador/cabecalhoEtapas.js"></script>
-    <script src="JavaScript/Comprador/sacola.js"></script>
+<script src="JavaScript/Comprador/cabecalhoEtapas.js"></script>
+<script src="JavaScript/Comprador/abrirProduto.js"></script>
+<script src="JavaScript/Comprador/sacola.js"></script>
+<script src="JavaScript/Comprador/avatarHeader.js"></script>
+<script src="JavaScript/Comprador/enderecoEntrega.js"></script>
 </body>
 </html>
+
+
+
