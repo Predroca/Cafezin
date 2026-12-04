@@ -146,10 +146,6 @@ button, input, select { font: inherit; }
     font-size: .75rem;
 }
 
-.dataDashboard:hover{
-    background: var(--)
-}
-
 /* Cards de resumo */
 
 .cardsResumo {
@@ -165,7 +161,7 @@ button, input, select { font: inherit; }
     min-height: 125px;
     padding: 20px;
     border: 1px solid rgba(75, 54, 42, .12);
-    border-radius: var(--borda-arredondada-media);
+    border-radius: var(--borda-arredondada-pequena);
     background: var(--cor-background);
     box-shadow: 0 8px 22px rgba(45, 28, 22, .06);
     transition: transform var(--transicao-rapida),
@@ -184,11 +180,6 @@ button, input, select { font: inherit; }
     font-size: 1.3rem;
 }
 
-.cardResumo:hover{
-    cursor:pointer;
-    transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(45, 28, 22, .13);
-}
 
 .cardResumo span {
     display: block;
@@ -223,10 +214,12 @@ button, input, select { font: inherit; }
 }
 
 .painelDashboard {
+    display: flex;
+    flex-direction: column;
     min-height: 320px;
     padding: 24px;
     border: 1px solid rgba(75, 54, 42, .12);
-    border-radius: var(--borda-arredondada-media);
+    border-radius: var(--borda-arredondada-pequena);
     background: var(--cor-background);
     box-shadow: 0 8px 22px rgba(45, 28, 22, .06);
 }
@@ -279,6 +272,7 @@ button, input, select { font: inherit; }
 
 .usuariosResumo {
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: 12px;
     margin-top: 8px;
@@ -286,6 +280,7 @@ button, input, select { font: inherit; }
 
 .usuarioTipo {
     display: flex;
+    flex: 1;
     align-items: center;
     gap: 13px;
     padding: 12px;
@@ -295,8 +290,8 @@ button, input, select { font: inherit; }
 
 .usuarioTipoIcone {
     display: grid;
-    width: 42px;
-    height: 42px;
+    width: 62px;
+    height: 62px;
     place-items: center;
     border-radius: 11px;
     background: rgba(225, 167, 104, .2);
@@ -306,12 +301,12 @@ button, input, select { font: inherit; }
 .usuarioTipo strong {
     display: block;
     color: var(--cor-marrom-escuro-2);
-    font-size: 1rem;
+    font-size: 1.25rem;
 }
 
 .usuarioTipo span {
     color: var(--cor-texto-secundario);
-    font-size: .68rem;
+    font-size: .88rem;
 }
 
 /* Estrutura de seções */
@@ -451,10 +446,6 @@ button, input, select { font: inherit; }
     border-bottom: 1px solid rgba(75, 54, 42, .09);
     color: var(--cor-texto);
     font-size: .72rem;
-}
-
-.tabelaContainer tbody tr:hover {
-    background: var(--cor-background-alternativo);
 }
 
 .status {
@@ -681,3 +672,169 @@ button, input, select { font: inherit; }
     }
 }
 
+
+/* Dashboard dinâmico (indexAdministrador.js) */
+
+.avisoDashboard {
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    border: 1px solid #e3b8b0;
+    border-radius: var(--borda-arredondada-pequena);
+    background: #f7ded9;
+    color: #9b3a2f;
+    font-size: var(--fonte-pequena);
+}
+
+.graficoVazio {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0 20px;
+    color: var(--cor-texto-secundario);
+    font-size: var(--fonte-pequena);
+    text-align: center;
+}
+
+.graficoVazio[hidden] {
+    display: none;
+}
+
+.celulaVazia {
+    padding: 28px 18px;
+    color: var(--cor-texto-secundario);
+    text-align: center;
+}
+
+.status.cancelado {
+    background: #f7ded9;
+    color: #9b3a2f;
+}
+
+/* Foto do administrador no lugar do ícone (indexAdministrador.js) */
+
+.perfilAdministrador.perfilComFoto {
+    display: inline-flex;
+    align-items: center;
+}
+
+.perfilAdministrador .perfilFoto {
+    display: block;
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--cor-background-bege);
+    border-radius: 50%;
+    object-fit: cover;
+    transition: border-color var(--transicao-rapida);
+}
+
+.perfilAdministrador:hover .perfilFoto {
+    border-color: var(--cor-laranja-claro);
+}
+
+/* Sair da conta */
+
+.navAcoes {
+    display: flex;
+    align-items: center;
+    gap: var(--espacamento-medio);
+}
+
+.botaoSairAdmin {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 243, 231, .35);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--cor-bege-claro);
+    font-size: var(--fonte-pequena);
+    cursor: pointer;
+    transition: color var(--transicao-rapida), border-color var(--transicao-rapida);
+}
+
+.botaoSairAdmin:hover {
+    border-color: var(--cor-laranja-claro);
+    color: var(--cor-laranja-claro);
+}
+
+.botaoSairAdmin:focus-visible {
+    outline: 2px solid var(--cor-laranja-claro);
+    outline-offset: 3px;
+}
+
+.modalSairAdmin {
+    width: min(400px, calc(100% - 32px));
+    margin: auto;
+    padding: 26px;
+    border: 1px solid rgba(75, 54, 42, .16);
+    border-radius: var(--borda-arredondada-grande);
+    background: var(--cor-background);
+    color: var(--cor-marrom-escuro-2);
+    box-shadow: 0 24px 60px rgba(38, 17, 12, .4);
+}
+
+.modalSairAdmin::backdrop {
+    background: rgba(38, 17, 12, .62);
+    backdrop-filter: blur(2px);
+}
+
+.modalSairAdmin h2 {
+    margin: 0 0 8px;
+    color: var(--cor-laranja-escuro);
+    font-family: "Brasika", sans-serif;
+    font-size: var(--fonte-grande);
+}
+
+.modalSairAdmin p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: var(--fonte-pequena);
+    line-height: 1.5;
+}
+
+.modalSairAcoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.modalSairAcoes button {
+    padding: 10px 18px;
+    border-radius: var(--borda-arredondada-pequena);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--transicao-rapida), color var(--transicao-rapida);
+}
+
+.botaoCancelarSair {
+    border: 1px solid rgba(115, 70, 48, .35);
+    background: transparent;
+    color: var(--cor-marrom-escuro-2);
+}
+
+.botaoCancelarSair:hover {
+    background: var(--cor-background-alternativo);
+}
+
+.botaoConfirmarSair {
+    border: 0;
+    background: var(--cor-laranja-escuro);
+    color: var(--cor-texto-claro);
+}
+
+.botaoConfirmarSair:hover {
+    background: var(--cor-marrom-medio);
+}
+
+@media (max-width: 700px) {
+    .botaoSairAdmin span {
+        display: none;
+    }
+
+    .botaoSairAdmin {
+        padding: 8px 10px;
+    }
+}
