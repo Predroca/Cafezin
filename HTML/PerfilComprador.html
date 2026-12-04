@@ -181,6 +181,7 @@
             </button>
         </div>
         
+        <!-- ViaCEP: os atributos data-viacep ligam este formulário ao viaCep.js -->
         <form class="formPerfilLoja" id="formEndereco" novalidate>
             <div class="campo">
                 <label for="endApelido">Nome do endereço</label>
@@ -188,36 +189,34 @@
             </div>
             <div class="campo">
                 <label for="endCep">Cep</label>
-                <input id="endCep" type="text" inputmode="numeric" maxlength="9" pattern="[0-9]{5}-?[0-9]{3}" autocomplete="postal-code" placeholder="00000-000" title="Informe os 8 dígitos do CEP" required>
+                <!-- ViaCEP -->
+                <input id="endCep" type="text" inputmode="numeric" maxlength="9" pattern="[0-9]{5}-?[0-9]{3}" autocomplete="postal-code" placeholder="00000-000" title="Informe os 8 dígitos do CEP" aria-describedby="statusCep" required data-viacep="cep">
+                <small class="ajudaCampo" id="statusCep" data-viacep-status aria-live="polite"></small>
             </div>
             <div class="campo">
                 <label for="endRua">Rua</label>
-                <input id="endRua" type="text" autocomplete="address-line1" required>
+                <!-- ViaCEP -->
+                <input id="endRua" type="text" autocomplete="address-line1" required data-viacep="logradouro">
             </div>
             <div class="campo">
                 <label for="endNumero">Número</label>
-                <input id="endNumero" type="text" inputmode="numeric" required>
+                <!-- ViaCEP -->
+                <input id="endNumero" type="text" inputmode="numeric" required data-viacep="numero">
             </div>
-            <div class="campo">
+                        <div class="campo">
                 <label for="endBairro">Bairro</label>
-                <input id="endBairro" type="text" required>
-            </div>
-            <div class="campo">
-                <label for="endCidade">Cidade</label>
-                <input id="endCidade" type="text" autocomplete="address-level2" required>
+                <!-- ViaCEP -->
+                <input id="endBairro" type="text" required data-viacep="bairro">
             </div>
             <div class="campo">
                 <label for="endEstado">Estado</label>
-                <input id="endEstado" type="text" inputmode="text" maxlength="2" pattern="[A-Za-z]{2}" autocomplete="address-level1" title="Informe a sigla com duas letras, como MG" required>
+                <!-- ViaCEP -->
+                <input id="endEstado" type="text" inputmode="text" maxlength="2" pattern="[A-Za-z]{2}" autocomplete="address-level1" title="Informe a sigla com duas letras, como MG" required data-viacep="estado">
             </div>
-            <div class="campo">
-                <label for="endTipo">Tipo de endereço</label>
-                <select id="endTipo" required>
-                    <option value="" selected disabled>Selecione uma opção</option>
-                    <option value="Casa">Casa</option>
-                    <option value="Trabalho">Trabalho</option>
-                    <option value="Outro">Outro</option>
-                </select>
+            <div class="campo campoLinhaInteira">
+                <label for="endCidade">Cidade</label>
+                <!-- ViaCEP -->
+                <input id="endCidade" type="text" autocomplete="address-level2" required data-viacep="cidade">
             </div>
             <small class="erroCampo erroForm" id="erroEndereco"></small>
             <div class="formAcoes modalEditarAcoes">
@@ -330,6 +329,8 @@
         <!-- Avaliar pedido -->
     
     <script src="JavaScript/Comprador/avatarHeader.js"></script>
+    <!-- ViaCEP: precisa vir antes do perfilComprador.js -->
+    <script src="JavaScript/Comprador/viaCep.js"></script>
     <script src="JavaScript/Comprador/perfilComprador.js"></script>
 </body>
 </html>
