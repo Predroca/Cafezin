@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
@@ -15,12 +15,11 @@
 
     <link rel="stylesheet" href="CSS/main.css">
     <link rel="stylesheet" href="CSS/indexAdmin.css">
-    <link rel="icon" type="image/svg+xml" href="icones/cafezin-icone.svg">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 
     <div vw class="enabled"> <div vw-access-button class="active"></div> <div vw-plugin-wrapper> <div class="vw-plugin-top-wrapper"></div> </div> </div> <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script> <script> new window.VLibras.Widget('https://vlibras.gov.br/app'); </script>
-    
+
 </head>
 
 
@@ -41,21 +40,9 @@
                     Dashboard
                 </a>
 
-                <a href="#usuarios">
-                    <i class="bi bi-people"></i>
-                    Usuários
-                </a>
-
                 <a href="#pedidos">
                     <i class="bi bi-receipt"></i>
                     Pedidos
-                </a>
-
-
-
-                <a href="#relatorios">
-                    <i class="bi bi-bar-chart"></i>
-                    Relatórios
                 </a>
 
             </nav>
@@ -63,13 +50,12 @@
 
             <div class="navAcoes">
 
-                <a class="perfilAdministrador"
-                   href="PerfilAdministrador.html"
-                   aria-label="Abrir perfil">
+                <button class="botaoSairAdmin" id="abrirSair" type="button" aria-label="Sair da conta">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                    <span>Sair</span>
+                </button>
 
-                    <i class="bi bi-person-circle"></i>
-
-                </a>
+            
 
             </div>
 
@@ -95,7 +81,7 @@
                         </p>
 
                         <h1>
-                            Olá, <span class="AdmTexto"> administrador! </span>
+                            Olá, <span class="AdmTexto" id="nomeAdministrador"> administrador! </span>
                         </h1>
 
                         <p>
@@ -103,7 +89,14 @@
                         </p>
 
                     </div>
+
+                    <div class="dataDashboard">
+                        <i class="bi bi-clock-history" aria-hidden="true"></i>
+                        <span id="dataAtualizacao">Carregando...</span>
+                    </div>
                 </div>
+
+                <p class="avisoDashboard" id="avisoDashboard" role="alert" hidden></p>
 
 
                 <div class="cardsResumo">
@@ -121,13 +114,11 @@
                                 Vendas hoje
                             </span>
 
-                            <strong>
-                                R$ 2.845,90
-                            </strong>
+                            <strong id="resumoVendas">—</strong>
 
                             <small>
-                                <i class="bi bi-arrow-up"></i>
-                                12,5% em relação a ontem
+                                <i class="bi bi-calculator"></i>
+                                <span id="resumoVendasInfo">—</span>
                             </small>
 
                         </div>
@@ -147,13 +138,11 @@
                                 Pedidos hoje
                             </span>
 
-                            <strong>
-                                128
-                            </strong>
+                            <strong id="resumoPedidos">—</strong>
 
                             <small>
-                                <i class="bi bi-arrow-up"></i>
-                                8 novos pedidos
+                                <i class="bi bi-slash-circle"></i>
+                                Cancelados não entram na conta
                             </small>
 
                         </div>
@@ -173,13 +162,35 @@
                                 Usuários cadastrados
                             </span>
 
-                            <strong>
-                                1.284
-                            </strong>
+                            <strong id="resumoUsuarios">—</strong>
 
                             <small>
-                                <i class="bi bi-person-plus"></i>
-                                24 novos esta semana
+                                <i class="bi bi-people"></i>
+                                Compradores e lojas
+                            </small>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="cardResumo">
+
+                        <div class="iconeResumo">
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Pedidos em andamento
+                            </span>
+
+                            <strong id="resumoEmAndamento">—</strong>
+
+                            <small>
+                                <i class="bi bi-bicycle"></i>
+                                Pendentes, em preparo e a caminho
                             </small>
 
                         </div>
@@ -201,7 +212,7 @@
                                     Vendas
                                 </h2>
 
-                                <p>
+                                <p id="descricaoVendas">
                                     Acompanhe o desempenho da plataforma.
                                 </p>
 
@@ -229,6 +240,7 @@
 
                         <div class="graficoContainer">
                             <canvas id="graficoVendas"></canvas>
+                            <p class="graficoVazio" id="graficoVazio" hidden></p>
                         </div>
 
                     </section>
@@ -250,15 +262,6 @@
 
                             </div>
 
-
-                            <a href="#usuarios" class="linkPainel">
-
-                                Ver todos
-
-                                <i class="bi bi-arrow-right"></i>
-
-                            </a>
-
                         </div>
 
 
@@ -273,24 +276,8 @@
 
                                 <div>
 
-                                    <strong>47</strong>
+                                    <strong id="usuariosLojas">—</strong>
                                     <span>Lojas</span>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="usuarioTipo">
-
-                                <div class="usuarioTipoIcone">
-                                    <i class="bi bi-bicycle"></i>
-                                </div>
-
-                                <div>
-
-                                    <strong>86</strong>
-                                    <span>Entregadores</span>
 
                                 </div>
 
@@ -305,7 +292,7 @@
 
                                 <div>
 
-                                    <strong>1.151</strong>
+                                    <strong id="usuariosCompradores">—</strong>
                                     <span>Compradores</span>
 
                                 </div>
@@ -340,15 +327,6 @@
 
                     </div>
 
-
-                    <a class="linkSecao" href="pedidosAdministrador.html">
-
-                        Ver todos
-
-                        <i class="bi bi-arrow-right"></i>
-
-                    </a>
-
                 </div>
 
 
@@ -371,73 +349,10 @@
                         </thead>
 
 
-                        <tbody>
-
-
+                        <tbody id="tabelaPedidos">
                             <tr>
-
-                                <td>#00482</td>
-                                <td>Ana Souza</td>
-                                <td>Grão &amp; Cia</td>
-                                <td>R$ 42,80</td>
-
-                                <td>
-                                    <span class="status entregue">
-                                        Entregue
-                                    </span>
-                                </td>
-
+                                <td colspan="5" class="celulaVazia">Carregando pedidos...</td>
                             </tr>
-
-
-                            <tr>
-
-                                <td>#00481</td>
-                                <td>Lucas Martins</td>
-                                <td>Café Retiro</td>
-                                <td>R$ 31,90</td>
-
-                                <td>
-                                    <span class="status andamento">
-                                        Em andamento
-                                    </span>
-                                </td>
-
-                            </tr>
-
-
-                            <tr>
-
-                                <td>#00480</td>
-                                <td>Mariana Alves</td>
-                                <td>Boutique dos Pães</td>
-                                <td>R$ 58,40</td>
-
-                                <td>
-                                    <span class="status preparando">
-                                        Preparando
-                                    </span>
-                                </td>
-
-                            </tr>
-
-
-                            <tr>
-
-                                <td>#00479</td>
-                                <td>João Pedro</td>
-                                <td>Empório do Café</td>
-                                <td>R$ 24,90</td>
-
-                                <td>
-                                    <span class="status entregue">
-                                        Entregue
-                                    </span>
-                                </td>
-
-                            </tr>
-
-
                         </tbody>
 
                     </table>
@@ -557,81 +472,17 @@
 
     </footer>
 
+    <dialog class="modalSairAdmin" id="modalSair" aria-labelledby="tituloSair">
+        <h2 id="tituloSair">Sair da conta?</h2>
+        <p>Você voltará para a página inicial do Cafézin.</p>
+        <div class="modalSairAcoes">
+            <button type="button" class="botaoCancelarSair" id="cancelarSair">Cancelar</button>
+            <button type="button" class="botaoConfirmarSair" id="confirmarSair">Sair</button>
+        </div>
+    </dialog>
 
-    <script>
 
-        // Conjuntos de dados por período (valores em R$)
-        const dadosPorPeriodo = {
-            "7d": {
-                labels: ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"],
-                valores: [1800, 2480, 2160, 3120, 2720, 3680, 2920]
-            },
-            "30d": {
-                labels: ["sem 1", "sem 2", "sem 3", "sem 4"],
-                valores: [12400, 15800, 14100, 17650]
-            },
-            "ano": {
-                labels: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set"],
-                valores: [38000, 41200, 39500, 44800, 47200, 45100, 49800, 52300, 48900]
-            }
-        };
-
-        const ctx = document.getElementById("graficoVendas").getContext("2d");
-
-        const graficoVendas = new Chart(ctx, {
-            type: "bar",
-            data: {
-                labels: dadosPorPeriodo["7d"].labels,
-                datasets: [{
-                    label: "Vendas (R$)",
-                    data: dadosPorPeriodo["7d"].valores,
-                    backgroundColor: "#e1a768",
-                    hoverBackgroundColor: "#b9772f",
-                    borderRadius: 7,
-                    maxBarThickness: 42
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            label: (item) => "R$ " + item.parsed.y.toLocaleString("pt-BR")
-                        }
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: { color: "rgba(75,54,42,.08)" },
-                        ticks: {
-                            color: "#7a6a5d",
-                            callback: (valor) => "R$ " + valor.toLocaleString("pt-BR")
-                        }
-                    },
-                    x: {
-                        grid: { display: false },
-                        ticks: { color: "#7a6a5d" }
-                    }
-                }
-            }
-        });
-
-        document.getElementById("seletorPeriodo").addEventListener("change", (evento) => {
-            const dados = dadosPorPeriodo[evento.target.value];
-            graficoVendas.data.labels = dados.labels;
-            graficoVendas.data.datasets[0].data = dados.valores;
-            graficoVendas.update();
-        });
-
-    </script>
-
+    <script src="JavaScript/Administrador/indexAdministrador.js"></script>
 </body>
 
 </html>
-
-
-
-
