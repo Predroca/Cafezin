@@ -118,6 +118,18 @@
     // Se o front for servido pelo próprio Flask, pode deixar "" (mesma origem).
     const API_URL = "http://127.0.0.1:5000";
     const URL_PERFIL = API_URL + "/loja/perfil";
+    const URL_FOTO = API_URL + "/perfil/foto"; // upload_bp.py: salva em /uploads/usuarios
+
+    // mesmas regras do backend (upload_bp.py)
+    const FOTO_EXTENSOES = ["png", "jpg", "jpeg", "webp"];
+    const FOTO_TAMANHO_MAX = 5 * 1024 * 1024; // 5 MB
+
+    // "/uploads/usuarios/x.jpg" (caminho devolvido pela API) -> URL completa no backend
+    function urlImagem(caminho) {
+        if (!caminho) return "";
+        if (/^(https?:)?\/\//i.test(caminho) || caminho.startsWith("blob:")) return caminho;
+        return API_URL + (caminho.charAt(0) === "/" ? "" : "/") + caminho;
+    }
 
     const camposLoja = {};
     const aviso = document.getElementById("aviso");
@@ -207,15 +219,108 @@
     }
 
     function atualizarFoto() {
-        const url = camposLoja.foto_url;
+        const url = urlImagem(camposLoja.foto_url);
         const avatar = document.getElementById("fotoLoja");
+        const circulo = document.getElementById("avatarLoja");
 
         avatar.hidden = !url;
+        circulo.classList.toggle("comFoto", Boolean(url));
         avatar.onerror = function () {
             avatar.hidden = true;
+            circulo.classList.remove("comFoto");
         };
         if (url) avatar.src = url;
         else avatar.removeAttribute("src");
+
+        // mantém o círculo do cabeçalho em sincronia
+        if (window.CafezinAvatar) window.CafezinAvatar.atualizar(camposLoja.foto_url || null);
+    }
+
+    async function enviarFoto(arquivo) {
+        const token = obterToken();
+        if (!token) {
+            sairDaConta();
+            throw new Error("Sessão não encontrada. Entre novamente.");
+        }
+
+        const formulario = new FormData();
+        formulario.append("foto", arquivo); // o backend lê o campo "foto"
+
+        let resposta;
+        try {
+            // sem Content-Type: o navegador define (com o boundary) sozinho
+            resposta = await fetch(URL_FOTO, {
+                method: "POST",
+                headers: { "Authorization": "Bearer " + token },
+                body: formulario
+            });
+        } catch (erro) {
+            throw new Error("Não foi possível conectar ao servidor.");
+        }
+
+        let dados = null;
+        try {
+            dados = await resposta.json();
+        } catch (erro) { /* resposta sem JSON */ }
+
+        if (resposta.status === 401) {
+            sairDaConta();
+            throw new Error("Sessão expirada. Entre novamente.");
+        }
+        if (!resposta.ok) {
+            throw new Error((dados && (dados.error || dados.msg)) || "Erro inesperado (" + resposta.status + ").");
+        }
+        return dados;
+    }
+
+    function configurarFotoLoja() {
+        const entrada = document.getElementById("avatarArquivo");
+        if (!entrada) return;
+
+        entrada.addEventListener("change", async function () {
+            const arquivo = entrada.files && entrada.files[0];
+            if (!arquivo) return;
+
+            const partes = arquivo.name.split(".");
+            const extensao = partes.length > 1 ? partes.pop().toLowerCase() : "";
+
+            if (FOTO_EXTENSOES.indexOf(extensao) === -1) {
+                mostrarAviso("Formato inválido. Use PNG, JPG, JPEG ou WEBP.");
+                entrada.value = "";
+                return;
+            }
+            if (arquivo.size > FOTO_TAMANHO_MAX) {
+                mostrarAviso("A imagem é muito grande (máximo 5 MB).");
+                entrada.value = "";
+                return;
+            }
+
+            // prévia imediata enquanto o upload acontece
+            const previa = URL.createObjectURL(arquivo);
+            const imagem = document.getElementById("fotoLoja");
+            const area = document.querySelector(".avatarArea");
+
+            imagem.hidden = false;
+            imagem.src = previa;
+            document.getElementById("avatarLoja").classList.add("comFoto");
+            if (area) area.classList.add("enviando");
+            entrada.disabled = true;
+
+            try {
+                const resposta = await enviarFoto(arquivo);
+                camposLoja.foto_url = resposta.foto_url || "";
+                atualizarFoto();
+                mostrarAviso("Foto da loja atualizada!");
+            } catch (falha) {
+                atualizarFoto(); // volta para a foto anterior
+                mostrarAviso("Não foi possível trocar a foto: " + falha.message);
+            } finally {
+                URL.revokeObjectURL(previa);
+                entrada.value = "";
+                entrada.disabled = false;
+                if (area) area.classList.remove("enviando");
+            }
+        });
     }
 
     function atualizarResumo() {
@@ -239,7 +344,9 @@
 
     function preencherFormulario(formulario) {
         formulario.querySelectorAll("[name]").forEach(function (campo) {
-            campo.value = camposLoja[campo.name] || "";
+            // foto_url agora é um caminho gerenciado pelo botão da câmera:
+            // não deve aparecer escrito no campo de texto
+            campo.value = campo.name === "foto_url" ? "" : (camposLoja[campo.name] || "");
         });
         const erro = formulario.querySelector(".erroFormulario");
         if (erro) erro.textContent = "";
@@ -388,6 +495,7 @@
         try {
             localStorage.removeItem("token");
             localStorage.removeItem("cafezinSessao");
+            if (window.CafezinAvatar) window.CafezinAvatar.limpar();
         } catch (erro) { /* a navegação ainda deve ocorrer sem acesso ao armazenamento */ }
 
         try {
@@ -397,5 +505,6 @@
         window.location.replace("index.html");
     }
 
+    configurarFotoLoja();
     carregarPerfil();
 })();
