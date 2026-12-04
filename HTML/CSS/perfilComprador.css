@@ -309,6 +309,11 @@ Usa as variáveis e fontes de main.css e a navegação/rodapé de indexComp.css.
     box-sizing: border-box;
 }
 
+/* Campo que ocupa a linha inteira do formulário (ex.: Estado no "Novo endereço") */
+.formPerfilLoja .campo.campoLinhaInteira {
+    grid-column: 1 / -1;
+}
+
 .campo input:hover {
     border-color: var(--cor-laranja);
 }
