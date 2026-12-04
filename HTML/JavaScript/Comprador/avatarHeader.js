@@ -1,22 +1,35 @@
 /* ==========================================================
    avatarHeader.js  (JavaScript/Comprador/avatarHeader.js)
 
-   Troca o ícone de perfil (círculo) do cabeçalho pela foto do
-   comprador. Basta incluir este script nas páginas que têm
-   <a class="perfil"> no cabeçalho.
+   Troca o ícone de perfil do cabeçalho pela foto do usuário
+   logado. Funciona nos dois painéis:
+
+     - comprador: <a class="perfil">      (GET /comprador/perfil)
+     - loja:      <a class="perfilLoja">  (GET /loja/perfil)
+
+   Basta incluir este script nas páginas que têm um desses links.
 
    - Mostra a última foto conhecida na hora (cache no localStorage)
-     e confirma com GET /comprador/perfil em seguida.
+     e confirma com o backend em seguida.
    - Sem token / sem foto / erro: mantém o ícone padrão.
-   - A página de perfil chama CafezinAvatar.atualizar(foto_url)
-     depois de enviar uma foto nova.
+   - As páginas de perfil chamam CafezinAvatar.atualizar(foto_url)
+     depois de enviar uma foto nova e CafezinAvatar.limpar() ao sair.
    ========================================================== */
 (function () {
   "use strict";
 
   const API_URL = (window.API_URL || "http://localhost:5000").replace(/\/$/, "");
   const TOKEN_KEY = "token";
-  const CACHE_KEY = "cafezinFotoPerfil";
+
+  const PERFIS = [
+    { seletor: "a.perfil",     rota: "/comprador/perfil", cache: "cafezinFotoPerfil", icone: "bi-person-circle" },
+    { seletor: "a.perfilLoja", rota: "/loja/perfil",      cache: "cafezinFotoLoja",   icone: "bi-shop" },
+  ];
+
+  // só os perfis cujo link existe nesta página
+  function ativos() {
+    return PERFIS.filter((p) => document.querySelector(p.seletor));
+  }
 
   // "/uploads/usuarios/abc.jpg" -> "http://localhost:5000/uploads/usuarios/abc.jpg"
   function urlFoto(caminho) {
@@ -27,31 +40,31 @@
     return API_URL + (caminho.startsWith("/") ? "" : "/") + caminho;
   }
 
-  function lerCache() {
-    try { return localStorage.getItem(CACHE_KEY); } catch { return null; }
+  function lerCache(chave) {
+    try { return localStorage.getItem(chave); } catch { return null; }
   }
 
-  function guardarCache(fotoUrl) {
+  function guardarCache(chave, fotoUrl) {
     try {
-      if (fotoUrl) localStorage.setItem(CACHE_KEY, fotoUrl);
-      else localStorage.removeItem(CACHE_KEY);
+      if (fotoUrl) localStorage.setItem(chave, fotoUrl);
+      else localStorage.removeItem(chave);
     } catch { /* sem espaço: só não guarda */ }
   }
 
-  function iconePadrao(link) {
+  function iconePadrao(link, perfil) {
     const icone = document.createElement("i");
-    icone.className = "bi bi-person-circle";
+    icone.className = "bi " + perfil.icone;
     icone.setAttribute("aria-hidden", "true");
     link.replaceChildren(icone);
     link.classList.remove("perfilComFoto");
   }
 
-  function aplicar(fotoUrl) {
+  function aplicar(perfil, fotoUrl) {
     const url = urlFoto(fotoUrl);
 
-    document.querySelectorAll("a.perfil").forEach((link) => {
+    document.querySelectorAll(perfil.seletor).forEach((link) => {
       if (!url) {
-        iconePadrao(link);
+        iconePadrao(link, perfil);
         return;
       }
 
@@ -59,7 +72,7 @@
       img.className = "perfilFoto";
       img.alt = "";
       img.src = url;
-      img.addEventListener("error", () => iconePadrao(link)); // arquivo sumiu: volta ao ícone
+      img.addEventListener("error", () => iconePadrao(link, perfil)); // arquivo sumiu: volta ao ícone
 
       link.replaceChildren(img);
       link.classList.add("perfilComFoto");
@@ -68,39 +81,54 @@
 
   // chamada pela página de perfil após trocar a foto
   function atualizar(fotoUrl) {
-    guardarCache(fotoUrl);
-    aplicar(fotoUrl);
+    ativos().forEach((perfil) => {
+      guardarCache(perfil.cache, fotoUrl);
+      aplicar(perfil, fotoUrl);
+    });
   }
 
-  async function iniciar() {
-    const token = localStorage.getItem(TOKEN_KEY);
+  // chamada ao sair da conta: não deixa a foto de um usuário para o próximo
+  function limpar() {
+    PERFIS.forEach((perfil) => guardarCache(perfil.cache, null));
+  }
 
-    if (!token) {
-      guardarCache(null);
-      return;
-    }
-
+  async function iniciarPerfil(perfil, token) {
     // 1) foto conhecida aparece sem esperar a rede
-    const emCache = lerCache();
-    if (emCache) aplicar(emCache);
+    const emCache = lerCache(perfil.cache);
+    if (emCache) aplicar(perfil, emCache);
 
     // 2) confirma com o backend (a foto pode ter sido trocada em outro lugar)
     try {
-      const resposta = await fetch(API_URL + "/comprador/perfil", {
+      const resposta = await fetch(API_URL + perfil.rota, {
         headers: { Accept: "application/json", Authorization: "Bearer " + token },
       });
-      if (!resposta.ok) return; // não é comprador ou sessão expirada: deixa como está
+      if (!resposta.ok) return; // outro tipo de conta ou sessão expirada: deixa como está
 
-      const perfil = await resposta.json();
-      const fotoUrl = perfil.foto_url || null;
+      const dados = await resposta.json();
+      const fotoUrl = dados.foto_url || null;
 
-      if (fotoUrl !== emCache) atualizar(fotoUrl);
+      if (fotoUrl !== emCache) {
+        guardarCache(perfil.cache, fotoUrl);
+        aplicar(perfil, fotoUrl);
+      }
     } catch {
       /* offline: segue com o que já está na tela */
     }
   }
 
-  window.CafezinAvatar = { atualizar, urlFoto };
+  function iniciar() {
+    const token = localStorage.getItem(TOKEN_KEY);
+    const lista = ativos();
+
+    if (!token) {
+      lista.forEach((perfil) => guardarCache(perfil.cache, null));
+      return;
+    }
+
+    lista.forEach((perfil) => iniciarPerfil(perfil, token));
+  }
+
+  window.CafezinAvatar = { atualizar, limpar, urlFoto };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", iniciar);
