@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="CSS/index.css">
 
     <div vw class="enabled"> <div vw-access-button class="active"></div> <div vw-plugin-wrapper> <div class="vw-plugin-top-wrapper"></div> </div> </div> <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script> <script> new window.VLibras.Widget('https://vlibras.gov.br/app'); </script>
-
+    <link rel="icon" type="image/svg+xml" href="icones/cafezin-icone.svg">
 </head>
 <body id="topo">
     <a href="#topo" class="paraTopoSeta bttnAnimation" aria-label="Voltar ao topo">
@@ -33,7 +33,10 @@
     <main>
 
         <section class="imageSection">
-            <img src="img/index/indexImage.png" alt="">
+            <picture class="imageSectionPicture">
+                <source media="(max-width: 700px)" srcset="img/index/index-responsivo.jpe">
+                <img src="img/index/indexImage.png" alt="">
+            </picture>
             <div class="imageSectionText">
                 <div class="tituloBanner">Da cafeteria direto para sua casa</div>
                 <p class="subtituloBanner">Tudo por meio do melhor delivery de cafeterias</p>
@@ -233,3 +236,9 @@
     </footer>
 </body>
 </html>
+
+
+
+
+
+
