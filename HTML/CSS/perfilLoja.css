@@ -465,3 +465,18 @@
         animation: none;
     }
 }
+
+/* Foto da loja: com imagem, o ícone padrão some (evita aparecer em PNG transparente) */
+.avatarLojaIcone.comFoto > i {
+    visibility: hidden;
+}
+
+/* Upload da foto em andamento */
+.avatarArea.enviando .avatar {
+    opacity: .6;
+}
+
+.avatarArea.enviando .avatarEditar {
+    cursor: progress;
+    pointer-events: none;
+}
